@@ -62,13 +62,13 @@ export default function ProjectRow({
         </Paper>
       </div>
 
-      <div className={cn(styles.text, 'flex flex-col items-start gap-3')}>
+      <div className="flex flex-col items-start gap-3">
         {project.tag ? (
           <HandNote size={26} decorative={false}>
             {project.tag}
           </HandNote>
         ) : null}
-        <h2 className="text-[clamp(32px,3.4vw,46px)] font-bold leading-[1.05] tracking-[-0.02em]">
+        <h2 className="text-[clamp(32px,3.4vw,46px)] font-bold leading-[1.05] tracking-[-0.015em]">
           {project.title}
         </h2>
         <p className="text-[19px] leading-[1.5] text-fg-muted">{project.descriptor}</p>

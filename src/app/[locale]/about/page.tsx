@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <AboutPhoto alt={copy.photoAlt} caption={copy.photoCaption} />
 
         <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-[22px]">
-          <h1 className="text-[clamp(56px,7vw,96px)] font-bold leading-[0.95] tracking-[-0.03em]">
+          <h1 className="text-[clamp(56px,7vw,96px)] font-bold leading-[0.95] tracking-[-0.015em]">
             {copy.heading}
           </h1>
           <p className="text-[28px] font-medium leading-[1.3]">

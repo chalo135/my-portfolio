@@ -33,7 +33,7 @@ export default function DirectNotes({ copy }: { copy: ContactCopy["direct"] }) {
               tilt={link.tilt}
               className="flex flex-col gap-[6px] px-[18px] pb-4 pt-[18px]"
             >
-              <span className="flex items-center gap-2 text-[12px] uppercase tracking-[0.08em]">
+              <span className="flex items-center gap-2 text-[14px]">
                 {Icon ? <Icon size={18} /> : null}
                 {copy[link.kind]}
               </span>

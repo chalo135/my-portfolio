@@ -1,10 +1,13 @@
 import { cn } from '@/lib/utils'
+import DrawnTick from './DrawnTick'
 
-/** A 10px leaf-green dot, then the status text. */
+/** A small drawn tick, then the status text. */
 export default function StatusLine({ text, className }: { text: string; className?: string }) {
   return (
-    <p className={cn('flex items-center gap-[10px] text-[15px] text-fg-muted', className)}>
-      <span aria-hidden className="block h-[10px] w-[10px] shrink-0 rounded-full bg-ok" />
+    <p className={cn('flex items-start gap-[8px] text-[15px] leading-[1.5] text-fg-muted', className)}>
+      <span className="mt-[2px] shrink-0 text-ok">
+        <DrawnTick size={18} />
+      </span>
       <span>{text}</span>
     </p>
   )

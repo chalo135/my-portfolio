@@ -35,7 +35,7 @@ export default function Error({
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="max-w-2xl text-balance text-[clamp(36px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.02em] text-fg">
+      <h1 className="max-w-2xl text-balance text-[clamp(36px,5vw,56px)] font-bold leading-[1.05] tracking-[-0.015em] text-fg">
         {copy.title}
       </h1>
       <p className="max-w-[56ch] text-[19px] leading-[1.5] text-fg-muted">{copy.body}</p>

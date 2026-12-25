@@ -8,7 +8,7 @@ import styles from './work.module.css'
 export default function TechStickers({ heading, intro }: { heading: string; intro: string }) {
   return (
     <section aria-labelledby="tech-heading" className="pb-[110px] pt-10">
-      <h2 id="tech-heading" className="text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.02em]">
+      <h2 id="tech-heading" className="text-[clamp(36px,4vw,56px)] font-bold leading-[1.05] tracking-[-0.015em]">
         {heading}
       </h2>
       <p className="mt-[10px] text-[19px] leading-[1.5] text-fg-muted">{intro}</p>

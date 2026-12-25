@@ -28,7 +28,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
     <PageShell locale={locale}>
       <div className="mx-auto max-w-[1240px] px-4 pt-10 sm:px-10">
         <section className="relative pb-[100px] pt-[30px]">
-          <h1 className="text-[clamp(64px,9vw,128px)] font-bold leading-[0.95] tracking-[-0.03em]">
+          <h1 className="text-[clamp(64px,9vw,128px)] font-bold leading-[0.95] tracking-[-0.015em]">
             {copy.heading}
           </h1>
           <HandNote size={34} arrow="arrow-down" decorative={false} className="mt-[14px]">
