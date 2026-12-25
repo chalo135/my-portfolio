@@ -8,10 +8,10 @@ import { contact } from '@/content/site'
 import { cn } from '@/lib/utils'
 import { prefersCalm } from '@/lib/use-seen'
 
-// The rule is 55% ink (3.5:1 on paper). Focus keeps the global ink ring and
-// turns the rule crimson; the 6px top margin keeps the ring off the label.
+// The rule is 55% ink (3.6:1 on paper). Focus keeps the global ink ring and
+// darkens the rule; the 6px top margin keeps the ring off the label.
 const fieldClasses =
-  'mt-1.5 w-full rounded-none border-0 border-b-2 border-fg/55 bg-transparent px-[2px] py-[10px] text-[17px] text-paper-ink placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus-visible:outline-offset-1'
+  'mt-1.5 w-full rounded-none border-0 border-b-2 border-fg/55 bg-transparent px-[2px] py-[10px] text-[17px] text-paper-ink placeholder:text-fg-muted transition-colors duration-150 focus:border-fg focus-visible:outline-offset-1'
 
 /** The postmark comes down on the stamp. */
 function stampIt(form: HTMLElement | null) {

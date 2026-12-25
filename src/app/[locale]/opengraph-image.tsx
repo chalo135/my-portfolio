@@ -49,8 +49,8 @@ export default async function OpengraphImage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background: '#F5F1E6', // --bg-rgb (light), the cream desk
-          color: '#2A2622', // --fg-rgb (light)
+          background: '#D6DDE4', // --bg-rgb (light), the steel desk
+          color: '#17202A', // --fg-rgb (light)
           padding: '64px 80px',
           fontFamily: 'DM Sans',
         }}
@@ -71,7 +71,7 @@ export default async function OpengraphImage({
           <div style={{ display: 'flex', fontSize: 88, lineHeight: 1.05, letterSpacing: '-0.02em' }}>
             {site.name}
           </div>
-          <div style={{ display: 'flex', marginTop: 20, fontSize: 40, color: '#6B6458' /* --fg-muted-rgb (light) */ }}>
+          <div style={{ display: 'flex', marginTop: 20, fontSize: 40, color: '#485461' /* --fg-muted-rgb (light) */ }}>
             {site.ogLine}
           </div>
         </div>

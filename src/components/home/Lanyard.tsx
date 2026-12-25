@@ -558,7 +558,7 @@ function Band({
 /** Lit metal comes out lighter than its colour, so it starts a shade darker
  *  and lands near the static card's silver. */
 function Metal({ dark = false }: { dark?: boolean }) {
-  return <meshStandardMaterial color={dark ? '#565E70' : '#808A9E'} metalness={0.6} roughness={0.42} />
+  return <meshStandardMaterial color={dark ? '#4A5666' : '#6C7889'} metalness={0.6} roughness={0.42} />
 }
 
 function Scene({
@@ -597,7 +597,7 @@ function Scene({
 /** The page's shadow colour (`--shadow-rgb`, "r g b") as a CSS colour. */
 function readShadowColor(el: Element) {
   const rgb = getComputedStyle(el).getPropertyValue('--shadow-rgb').trim().split(/[\s,]+/).map(Number)
-  return rgb.length === 3 && rgb.every((n) => Number.isFinite(n)) ? `rgb(${rgb.join(',')})` : 'rgb(42,38,34)'
+  return rgb.length === 3 && rgb.every((n) => Number.isFinite(n)) ? `rgb(${rgb.join(',')})` : 'rgb(23,32,42)'
 }
 
 export default function Lanyard({
@@ -619,7 +619,7 @@ export default function Lanyard({
   const wrap = useRef<HTMLDivElement>(null)
   const alive = useRef(true)
   const [textures, setTextures] = useState<Textures | null>(null)
-  const [shadowColor, setShadowColor] = useState('rgb(42,38,34)')
+  const [shadowColor, setShadowColor] = useState('rgb(23,32,42)')
   const [onScreen, setOnScreen] = useState(true)
   const [tabVisible, setTabVisible] = useState(true)
   const [resting, setResting] = useState(false)

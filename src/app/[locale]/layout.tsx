@@ -94,9 +94,9 @@ function structuredData(locale: Locale): string {
 }
 
 export const viewport: Viewport = {
-  // The cream desk (--bg-rgb, light). One value: the site opens light for
+  // The steel desk (--bg-rgb, light). One value: the site opens light for
   // everyone, so the bar does not follow the OS scheme.
-  themeColor: '#F5F1E6',
+  themeColor: '#D6DDE4',
   // Light only at the document level so an OS in dark mode does not paint a
   // dark canvas before the stylesheet lands. [data-theme='dark'] sets
   // `color-scheme: dark` itself when a visitor chooses the night theme.
@@ -105,7 +105,7 @@ export const viewport: Viewport = {
 
 /** Stamps data-theme on <html> before first paint: a theme the visitor chose
  *  earlier (localStorage), otherwise light. prefers-color-scheme is
- *  deliberately not read: every first visit lands on the cream desk. */
+ *  deliberately not read: every first visit lands on the steel desk. */
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t='light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}try{document.documentElement.classList.add('js-ready')}catch(e){}})()`
 
 export default async function LocaleLayout({

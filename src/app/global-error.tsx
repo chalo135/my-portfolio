@@ -28,8 +28,8 @@ export default function GlobalError({
           gap: '1rem',
           padding: '2rem',
           textAlign: 'center',
-          background: '#F5F1E6', // --bg-rgb (light)
-          color: '#2A2622', // --fg-rgb (light)
+          background: '#D6DDE4', // --bg-rgb (light)
+          color: '#17202A', // --fg-rgb (light)
           // Outside the layout, so no DM Sans: its fallback stack instead.
           fontFamily: '"Segoe UI", Roboto, system-ui, sans-serif',
         }}
@@ -37,7 +37,7 @@ export default function GlobalError({
         <h1 style={{ fontSize: '1.75rem', fontWeight: 700 }}>
           Something went wrong.
         </h1>
-        <p style={{ color: '#6B6458' /* --fg-muted-rgb (light) */, maxWidth: '38ch', lineHeight: 1.6 }}>
+        <p style={{ color: '#485461' /* --fg-muted-rgb (light) */, maxWidth: '38ch', lineHeight: 1.6 }}>
           Reload the page to try again.
         </p>
         <button
@@ -49,7 +49,7 @@ export default function GlobalError({
             padding: '0 18px',
             border: 0,
             borderRadius: 999,
-            background: '#E9DFC8', // --pill-rgb (light)
+            background: '#C2CCD6', // --pill-rgb (light)
             color: 'inherit',
             font: 'inherit',
             cursor: 'pointer',

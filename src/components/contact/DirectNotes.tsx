@@ -39,7 +39,7 @@ export default function DirectNotes({ copy }: { copy: ContactCopy["direct"] }) {
               </span>
               <a
                 href={link.href}
-                className="flex min-h-[44px] items-center text-[18px] font-medium underline decoration-paper-ink/40 underline-offset-4 [overflow-wrap:anywhere] hover:text-accent"
+                className="flex min-h-[44px] items-center text-[18px] font-medium underline decoration-paper-ink/40 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-paper-ink"
               >
                 {link.text}
               </a>

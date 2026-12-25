@@ -1,14 +1,14 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-export type StickyColor = 'yellow' | 'green' | 'sand' | 'pink'
+export type StickyColor = 'yellow' | 'green' | 'steel' | 'pink'
 
 const colors: Record<StickyColor, string> = {
   yellow: 'bg-sticky-yellow',
   green: 'bg-sticky-green',
-  // Sand is the pill colour, fixed to its light value so it stays light on
+  // Steel is the pill colour, fixed to its light value so it stays light on
   // the night desk like the other notes.
-  sand: 'bg-pill',
+  steel: 'bg-pill',
   pink: 'bg-sticky-pink',
 }
 

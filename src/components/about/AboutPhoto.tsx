@@ -7,7 +7,7 @@ import { photoSrc } from '@/content/about'
 
 /**
  * Server component. The taped print of Charles with a mug on its corner.
- * With no photo at public/me/chalo.jpg, a sand panel with the monogram.
+ * With no photo at public/me/chalo.jpg, a steel panel with the monogram.
  */
 export default function AboutPhoto({ alt, caption }: { alt: string; caption: string }) {
   const hasPhoto = publicFileExists(photoSrc)

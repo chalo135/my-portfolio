@@ -1,6 +1,6 @@
 # chalo: Charles Ndirangu's portfolio
 
-Next.js 15, React 19, Tailwind 3.4, TypeScript. Four pages (Home, Work, About, Contact) in English (`/en/`) and Kiswahili (`/sw/`), in the "Workbench" design: a cream desk with real things on it.
+Next.js 15, React 19, Tailwind 3.4, TypeScript. Four pages (Home, Work, About, Contact) in English (`/en/`) and Kiswahili (`/sw/`), in the "Workbench" design: a steel desk with real things on it.
 
 ```
 npm install

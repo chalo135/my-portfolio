@@ -2,9 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: the Workbench. A warm cream desk with real things on it. Every
+/* Palette: the Workbench. A cool steel desk with real things on it. Every
    colour is space-separated RGB channels so Tailwind can rebuild it as
    rgb(var(--x) / <alpha>) and opacity modifiers keep working.
+
+   Crimson (`accent`) means one of two things: "act" (the main button, a form
+   error) or Chalo's handwriting. The ID card is crimson too. Nothing else is.
 
    Light is the default for every first visit. Night only applies when the
    visitor chooses it. In night the desk, text and pills darken; paper, prints,
@@ -14,30 +17,30 @@
 :root,
 [data-theme='light'],
 .surface-light {
-  --bg-rgb: 245 241 230; /* #F5F1E6 cream, the desk */
-  --paper-rgb: 251 247 238; /* #FBF7EE */
-  --surface-rgb: 251 247 238; /* = paper; was #F7F1F1 */
-  --elev-rgb: 233 223 200; /* = pill; was #EFE5E5 */
-  --fg-rgb: 42 38 34; /* #2A2622 warm near-black */
-  --fg-muted-rgb: 107 100 88; /* #6B6458 */
+  --bg-rgb: 214 221 228; /* #D6DDE4 steel, the desk */
+  --paper-rgb: 255 255 255;
+  --surface-rgb: 255 255 255;
+  --elev-rgb: 194 204 214; /* = pill */
+  --fg-rgb: 23 32 42; /* #17202A ink */
+  --fg-muted-rgb: 72 84 97; /* #485461 */
   --accent-rgb: 168 20 28; /* #A8141C crimson */
   --accent-deep-rgb: 122 15 21; /* #7A0F15 */
   --on-accent-rgb: 255 255 255;
   --highlight-rgb: 227 169 43; /* #E3A92B gold */
-  --on-highlight-rgb: 42 38 34;
-  --scrim-rgb: 245 241 230;
-  --pill-rgb: 233 223 200; /* #E9DFC8 sand */
-  --pill-hover-rgb: 223 210 180; /* #DFD2B4 */
-  --ok-rgb: 79 138 91; /* #4F8A5B leaf green */
-  --sticky-yellow-rgb: 244 216 122; /* #F4D87A */
-  --sticky-green-rgb: 207 227 198; /* #CFE3C6 */
-  --sticky-pink-rgb: 242 201 196; /* #F2C9C4 */
-  --paper-ink-rgb: 42 38 34; /* #2A2622, fixed in both themes */
+  --on-highlight-rgb: 23 32 42;
+  --scrim-rgb: 214 221 228;
+  --pill-rgb: 194 204 214; /* #C2CCD6 */
+  --pill-hover-rgb: 179 191 203; /* #B3BFCB */
+  --ok-rgb: 31 122 77; /* #1F7A4D */
+  --sticky-yellow-rgb: 255 217 102; /* #FFD966 */
+  --sticky-green-rgb: 190 227 200; /* #BEE3C8 */
+  --sticky-pink-rgb: 255 196 190; /* #FFC4BE */
+  --paper-ink-rgb: 23 32 42; /* #17202A, fixed in both themes */
 
-  --line: rgb(42 38 34 / 0.18);
+  --line: rgb(23 32 42 / 0.18);
   /* Shadow colour: fg in light. Black in night, where fg is near-white and
      an fg shadow would glow. Not a palette token. */
-  --shadow-rgb: 42 38 34;
+  --shadow-rgb: 23 32 42;
 }
 
 :root,
@@ -45,24 +48,23 @@
   color-scheme: light;
 }
 
-/* --- night: bg, fg, fg-muted and pill take the old night values. --------
-   Crimson on the oxblood desk is 1.9:1, so in night the accent lightens to
-   #EC5D64 (5.1:1 on the desk) and text on it is paper-ink (4.5:1). Paper and
-   the other light objects put crimson back via .surface-light. */
+/* --- night: an ink desk. Crimson on it is too dark to read, so the accent
+   lightens to #FF7A76 and text on it is ink. Paper and the other light objects
+   put crimson back via .surface-light. */
 [data-theme='dark'] {
-  --bg-rgb: 58 13 19; /* #3A0D13 */
-  --surface-rgb: 76 18 25; /* #4C1219 */
-  --elev-rgb: 92 24 32; /* #5C1820 */
-  --fg-rgb: 255 246 234; /* #FFF6EA */
-  --fg-muted-rgb: 230 194 187; /* #E6C2BB */
-  --accent-rgb: 236 93 100; /* #EC5D64 */
-  --accent-deep-rgb: 236 93 100;
-  --on-accent-rgb: 42 38 34; /* paper-ink */
-  --scrim-rgb: 58 13 19;
-  --pill-rgb: 76 18 25; /* #4C1219, the old night surface */
-  --pill-hover-rgb: 92 24 32; /* #5C1820 */
+  --bg-rgb: 19 28 38; /* #131C26 */
+  --surface-rgb: 30 42 55; /* #1E2A37 */
+  --elev-rgb: 43 57 73; /* #2B3949 */
+  --fg-rgb: 241 245 249; /* #F1F5F9 */
+  --fg-muted-rgb: 174 188 202; /* #AEBCCA */
+  --accent-rgb: 255 122 118; /* #FF7A76 */
+  --accent-deep-rgb: 255 122 118;
+  --on-accent-rgb: 23 32 42; /* paper-ink */
+  --scrim-rgb: 19 28 38;
+  --pill-rgb: 30 42 55; /* #1E2A37 */
+  --pill-hover-rgb: 43 57 73; /* #2B3949 */
 
-  --line: rgb(255 246 234 / 0.18);
+  --line: rgb(241 245 249 / 0.18);
   --shadow-rgb: 0 0 0;
 
   color-scheme: dark;
@@ -74,20 +76,20 @@
    selector list at the top of the file binds them; this just keeps the
    night block from reaching in. */
 [data-theme='dark'] .surface-light {
-  --bg-rgb: 245 241 230;
-  --surface-rgb: 251 247 238;
-  --elev-rgb: 233 223 200;
-  --fg-rgb: 42 38 34;
-  --fg-muted-rgb: 107 100 88;
+  --bg-rgb: 214 221 228;
+  --surface-rgb: 255 255 255;
+  --elev-rgb: 194 204 214;
+  --fg-rgb: 23 32 42;
+  --fg-muted-rgb: 72 84 97;
   --accent-rgb: 168 20 28;
   --accent-deep-rgb: 122 15 21;
   --on-accent-rgb: 255 255 255;
-  --scrim-rgb: 245 241 230;
-  --pill-rgb: 233 223 200;
-  --pill-hover-rgb: 223 210 180;
-  --line: rgb(42 38 34 / 0.18);
+  --scrim-rgb: 214 221 228;
+  --pill-rgb: 194 204 214;
+  --pill-hover-rgb: 179 191 203;
+  --line: rgb(23 32 42 / 0.18);
   /* Shadows stay black on the night desk: the light-theme shadow colour is
-     lighter than oxblood and would glow. */
+     close to the ink desk and would hardly show. */
   --shadow-rgb: 0 0 0;
   color-scheme: light;
 }
@@ -135,29 +137,19 @@ h4 {
   font-weight: 700;
 }
 
+/* Reads the colours of what it sits on, so it shows on the desk and on paper
+   in both themes. */
 ::selection {
-  background: rgb(168 20 28);
-  color: rgb(255 255 255);
+  background: rgb(var(--fg-rgb));
+  color: rgb(var(--bg-rgb));
 }
 
-[data-theme='dark'] ::selection {
-  background: rgb(236 93 100);
-  color: rgb(42 38 34);
-}
-
-/* Ink on the desk and on paper; the night accent on the night desk. */
+/* The text colour of whatever it sits on: ink on paper and on the steel desk,
+   near-white on the night desk. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid rgb(var(--fg-rgb));
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-[data-theme='dark'] :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline-color: rgb(var(--accent-rgb));
-}
-
-[data-theme='dark'] .surface-light :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline-color: rgb(var(--fg-rgb));
 }
 
 @layer utilities {

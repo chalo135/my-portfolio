@@ -6,9 +6,9 @@ import type { HomeCard } from '@/content/home'
 const CRIMSON = '#A8141C'
 const CRIMSON_DARK = '#7A0E14'
 const GOLD = '#E3A92B'
-const SAND = '#E9DFC8'
-const METAL = '#9AA3B5'
-const METAL_EDGE = '#6B7488'
+const PHOTO_BACK = '#C2CCD6'
+const METAL = '#7C8898'
+const METAL_EDGE = '#4A5666'
 const BUCKLE = '#1E1C1A'
 const BUCKLE_LINE = '#3A3632'
 
@@ -44,7 +44,7 @@ export default function StaticCard({ card, photo }: { card: HomeCard; photo?: st
           <span className="font-sans text-[14px] font-bold leading-none tracking-[0.12em] text-white">{card.name}</span>
         </div>
 
-        <div className="relative mx-[14px] h-[172px] overflow-hidden rounded-[6px]" style={{ backgroundColor: SAND }}>
+        <div className="relative mx-[14px] h-[172px] overflow-hidden rounded-[6px]" style={{ backgroundColor: PHOTO_BACK }}>
           {photo ? (
             <Image src={photo} alt="" width={182} height={172} className="h-full w-full object-cover" priority draggable={false} />
           ) : (

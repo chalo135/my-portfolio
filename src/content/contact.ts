@@ -86,7 +86,7 @@ export interface DirectLink {
   href: string
   /** The value as shown on the note. */
   text: string
-  color: 'yellow' | 'green' | 'sand' | 'pink'
+  color: 'yellow' | 'green' | 'steel' | 'pink'
   tilt: number
 }
 
@@ -117,7 +117,7 @@ export function directLinks(): DirectLink[] {
     })
   }
   if (contact.github) {
-    links.push({ kind: 'github', href: contact.github, text: shortUrl(contact.github), color: 'sand', tilt: -1 })
+    links.push({ kind: 'github', href: contact.github, text: shortUrl(contact.github), color: 'steel', tilt: -1 })
   }
   if (contact.linkedin) {
     links.push({ kind: 'linkedin', href: contact.linkedin, text: shortUrl(contact.linkedin), color: 'pink', tilt: 2 })

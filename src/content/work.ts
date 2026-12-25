@@ -87,12 +87,12 @@ interface ProjectBase {
  * the connection. Add it back here when the site is up.
  */
 const projectBases: ProjectBase[] = [
-  { slug: 'salio', panel: { bg: '#2A2622', fg: '#F4D87A' }, tilt: -1.6 },
-  { slug: 'pharimz', panel: { bg: '#A8141C', fg: '#FFFFFF' }, tilt: 1.4 },
-  { slug: 'jade-wears', panel: { bg: '#E9DFC8', fg: '#2A2622' }, tilt: -1.2 },
-  { slug: 'kahawa-smart', panel: { bg: '#4F8A5B', fg: '#FBF7EE' }, tilt: 1.8 },
-  { slug: 'car-moto', panel: { bg: '#9AA3B5', fg: '#2A2622' }, tilt: -1.4 },
-  { slug: 'agrofert', panel: { bg: '#E3A92B', fg: '#2A2622' }, tilt: 1.2 },
+  { slug: 'salio', panel: { bg: '#17202A', fg: '#FFD966' }, tilt: -1.6 },
+  { slug: 'pharimz', panel: { bg: '#485461', fg: '#FFFFFF' }, tilt: 1.4 },
+  { slug: 'jade-wears', panel: { bg: '#FFC4BE', fg: '#17202A' }, tilt: -1.2 },
+  { slug: 'kahawa-smart', panel: { bg: '#1F7A4D', fg: '#FFFFFF' }, tilt: 1.8 },
+  { slug: 'car-moto', panel: { bg: '#C2CCD6', fg: '#17202A' }, tilt: -1.4 },
+  { slug: 'agrofert', panel: { bg: '#E3A92B', fg: '#17202A' }, tilt: 1.2 },
 ]
 
 export const projectSlugs = projectBases.map((p) => p.slug)

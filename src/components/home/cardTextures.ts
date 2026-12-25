@@ -7,12 +7,12 @@ export const CARD_COLORS = {
   crimson: '#A8141C',
   crimsonDark: '#7A0E14',
   gold: '#E3A92B',
-  sand: '#E9DFC8',
-  ink: '#2A2622',
+  photoBack: '#C2CCD6',
+  ink: '#17202A',
   white: '#FFFFFF',
   location: '#F3E4E0',
-  metal: '#9AA3B5',
-  metalEdge: '#6B7488',
+  metal: '#7C8898',
+  metalEdge: '#4A5666',
   buckle: '#1E1C1A',
   buckleLine: '#3A3632',
 }
@@ -132,7 +132,7 @@ export function drawFront(card: HomeCard, photo: HTMLImageElement | null, scale:
   ctx.save()
   roundRect(ctx, px, py, pw, ph, 6)
   ctx.clip()
-  ctx.fillStyle = CARD_COLORS.sand
+  ctx.fillStyle = CARD_COLORS.photoBack
   ctx.fillRect(px, py, pw, ph)
   if (photo) {
     // object-fit: cover

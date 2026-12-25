@@ -116,7 +116,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
         <Link
           href={localeHref('/', locale)}
           aria-current={isActive('/') ? 'page' : undefined}
-          className="inline-flex min-h-[44px] items-center font-hand text-[38px] font-bold leading-none text-fg transition-colors duration-150 ease-out hover:text-accent"
+          className="inline-flex min-h-[44px] items-center font-hand text-[38px] font-bold leading-none text-fg"
         >
           {logo}
           <span className="sr-only"> {ui.homeLabel}</span>

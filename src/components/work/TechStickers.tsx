@@ -30,7 +30,7 @@ export default function TechStickers({ heading, intro }: { heading: string; intr
                   className="h-[42px] w-[42px]"
                 />
               ) : (
-                <span aria-hidden className="font-sans text-[20px] font-bold leading-none text-accent">
+                <span aria-hidden className="font-sans text-[20px] font-bold leading-none text-paper-ink">
                   {tech.badge}
                 </span>
               )}

@@ -48,13 +48,13 @@ export function Notebook({ label = 'ideas', ...props }: DrawingProps & { label?:
 export function Phone(props: DrawingProps) {
   return (
     <svg {...svgProps(props, 86, 164)}>
-      <rect width="86" height="164" rx="14" fill="#222" />
-      <rect x="6" y="14" width="74" height="136" rx="6" fill="#F5F1E6" />
-      <rect x="16" y="96" width="12" height="40" rx="2" fill="#A8141C" />
+      <rect width="86" height="164" rx="14" fill="#33404D" />
+      <rect x="6" y="14" width="74" height="136" rx="6" fill="#FFFFFF" />
+      <rect x="16" y="96" width="12" height="40" rx="2" fill="#5B6879" />
       <rect x="34" y="72" width="12" height="64" rx="2" fill="#E3A92B" />
-      <rect x="52" y="54" width="12" height="82" rx="2" fill="#2A2622" />
-      <rect x="16" y="28" width="40" height="6" rx="3" fill="#2A2622" />
-      <rect x="16" y="40" width="26" height="5" rx="2.5" fill="#B5AA94" />
+      <rect x="52" y="54" width="12" height="82" rx="2" fill="#17202A" />
+      <rect x="16" y="28" width="40" height="6" rx="3" fill="#17202A" />
+      <rect x="16" y="40" width="26" height="5" rx="2.5" fill="#9AA8B6" />
     </svg>
   )
 }
@@ -76,7 +76,7 @@ export function Pencil(props: DrawingProps) {
       <polygon points="0,9 22,1 22,17" fill="#E9C9A0" />
       <polygon points="0,9 8,6 8,12" fill="#2A2622" />
       <rect x="22" y="1" width="140" height="16" fill="#E3A92B" />
-      <rect x="162" y="1" width="12" height="16" fill="#9AA3B5" />
+      <rect x="162" y="1" width="12" height="16" fill="#7C8898" />
       <rect x="174" y="1" width="22" height="16" rx="3" fill="#D98C8C" />
     </svg>
   )
@@ -85,10 +85,10 @@ export function Pencil(props: DrawingProps) {
 export function Wrench(props: DrawingProps) {
   return (
     <svg {...svgProps(props, 250, 72)}>
-      <rect x="40" y="28" width="168" height="16" rx="8" fill="#9AA3B5" />
-      <circle cx="32" cy="36" r="28" fill="#9AA3B5" />
+      <rect x="40" y="28" width="168" height="16" rx="8" fill="#5B6879" />
+      <circle cx="32" cy="36" r="28" fill="#5B6879" />
       <rect x="10" y="26" width="30" height="20" className="fill-bg" />
-      <circle cx="222" cy="36" r="22" fill="#9AA3B5" />
+      <circle cx="222" cy="36" r="22" fill="#5B6879" />
       <circle cx="222" cy="36" r="10" className="fill-bg" />
     </svg>
   )
@@ -116,14 +116,14 @@ export function Laptop(props: DrawingProps) {
     <svg {...svgProps(props, 364, 240)}>
       <rect width="364" height="240" rx="16" fill="#3B3B3B" />
       <rect x="14" y="12" width="336" height="124" rx="6" fill="#1E1E1E" />
-      <rect x="30" y="30" width="70" height="8" rx="4" fill="#A8141C" />
-      <rect x="108" y="30" width="120" height="8" rx="4" fill="#E9DFC8" />
+      <rect x="30" y="30" width="70" height="8" rx="4" fill="#7FC8A0" />
+      <rect x="108" y="30" width="120" height="8" rx="4" fill="#DCE3EA" />
       <rect x="46" y="48" width="96" height="8" rx="4" fill="#E3A92B" />
       <rect x="150" y="48" width="64" height="8" rx="4" fill="#8FB8DE" />
-      <rect x="46" y="66" width="150" height="8" rx="4" fill="#E9DFC8" />
+      <rect x="46" y="66" width="150" height="8" rx="4" fill="#DCE3EA" />
       <rect x="62" y="84" width="80" height="8" rx="4" fill="#8FB8DE" />
       <rect x="150" y="84" width="100" height="8" rx="4" fill="#E3A92B" />
-      <rect x="30" y="102" width="40" height="8" rx="4" fill="#A8141C" />
+      <rect x="30" y="102" width="40" height="8" rx="4" fill="#7FC8A0" />
       <line x1="40" y1="160" x2="324" y2="160" stroke="#555" strokeWidth="10" strokeDasharray="16 5" />
       <line x1="48" y1="176" x2="316" y2="176" stroke="#555" strokeWidth="10" strokeDasharray="16 5" />
       <line x1="56" y1="192" x2="308" y2="192" stroke="#555" strokeWidth="10" strokeDasharray="16 5" />
@@ -135,8 +135,8 @@ export function Laptop(props: DrawingProps) {
 export function Sprocket(props: DrawingProps) {
   return (
     <svg {...svgProps(props, 124, 124)}>
-      <circle cx="62" cy="62" r="54" fill="none" stroke="#4A4A4A" strokeWidth="14" strokeDasharray="9 7" />
-      <circle cx="62" cy="62" r="48" fill="#4A4A4A" />
+      <circle cx="62" cy="62" r="54" fill="none" stroke="#566270" strokeWidth="14" strokeDasharray="9 7" />
+      <circle cx="62" cy="62" r="48" fill="#566270" />
       <circle cx="62" cy="62" r="18" className="fill-bg" />
       <circle cx="62" cy="30" r="6" className="fill-bg" />
       <circle cx="62" cy="94" r="6" className="fill-bg" />
@@ -149,10 +149,10 @@ export function Sprocket(props: DrawingProps) {
 export function Pen(props: DrawingProps) {
   return (
     <svg {...svgProps(props, 220, 20)}>
-      <polygon points="0,10 20,3 20,17" fill="#2A2622" />
-      <rect x="20" y="3" width="150" height="14" rx="2" fill="#A8141C" />
-      <rect x="170" y="2" width="50" height="16" rx="4" fill="#2A2622" />
-      <rect x="176" y="0" width="34" height="5" rx="2" fill="#9AA3B5" />
+      <polygon points="0,10 20,3 20,17" fill="#3F4C5A" />
+      <rect x="20" y="3" width="150" height="14" rx="2" fill="#2C5C8F" />
+      <rect x="170" y="2" width="50" height="16" rx="4" fill="#3F4C5A" />
+      <rect x="176" y="0" width="34" height="5" rx="2" fill="#C2CCD6" />
     </svg>
   )
 }
@@ -162,7 +162,7 @@ export function Paperclip(props: DrawingProps) {
     <svg
       {...svgProps(props, 26, 62)}
       fill="none"
-      stroke="#9AA3B5"
+      stroke="#5B6879"
       strokeWidth="3"
       strokeLinecap="round"
     >
@@ -173,7 +173,7 @@ export function Paperclip(props: DrawingProps) {
 
 export function Postmark(props: DrawingProps) {
   return (
-    <svg {...svgProps(props, 96, 96)} fill="none" stroke="#2A2622" strokeWidth="2">
+    <svg {...svgProps(props, 96, 96)} fill="none" stroke="#17202A" strokeWidth="2">
       <circle cx="48" cy="48" r="40" />
       <circle cx="48" cy="48" r="30" />
       <path d="M2 40c14-6 22 6 36 0s22 6 36 0 14 6 20 2M2 56c14-6 22 6 36 0s22 6 36 0 14 6 20 2" />

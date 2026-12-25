@@ -53,7 +53,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Twitter"
-                className={`${linkClass} hover:text-accent`}
+                className={linkClass}
               >
                 <XIcon size={20} />
               </a>
@@ -66,7 +66,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className={`${linkClass} hover:text-accent`}
+                className={linkClass}
               >
                 <InstagramIcon size={20} />
               </a>

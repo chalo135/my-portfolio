@@ -37,7 +37,7 @@ export default function CopyEmailButton({
       <button
         type="button"
         onClick={onClick}
-        className={cn(pillClasses('default'), 'mt-2 self-start bg-[#2A2622] text-sticky-yellow hover:bg-[#2A2622]/90')}
+        className={cn(pillClasses('default'), 'mt-2 self-start bg-paper-ink text-sticky-yellow hover:bg-paper-ink/90')}
       >
         {copied ? <DrawnTick size={16} /> : null}
         {copied ? copiedLabel : label}

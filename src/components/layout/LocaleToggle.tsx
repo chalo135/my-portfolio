@@ -55,7 +55,7 @@ export default function LocaleToggle({
               tabIndex={tabIndex}
               className={cn(
                 'flex min-h-[44px] min-w-[44px] items-center justify-center px-1 transition-colors duration-150 ease-out hover:underline',
-                // fg-muted on the sand pill is 4.42:1; fg at 80% is 6.6:1.
+                // fg at 80% on the pill is 6.2:1 by day, 9:1 at night.
                 isActive ? 'font-bold text-fg' : 'text-fg/80 hover:text-fg'
               )}
             >

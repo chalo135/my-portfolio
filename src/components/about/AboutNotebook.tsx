@@ -27,8 +27,8 @@ export default function AboutNotebook({
       aria-labelledby="about-data-title"
       className="mt-1 px-[18px] pb-[22px] pt-[26px] sm:px-[30px]"
     >
-      {/* The red margin line. */}
-      <span aria-hidden className="absolute bottom-0 left-[36px] top-0 w-[2px] bg-accent/45 sm:left-[48px]" />
+      {/* The margin line. */}
+      <span aria-hidden className="absolute bottom-0 left-[36px] top-0 w-[2px] bg-[#6E9CC4]/60 sm:left-[48px]" />
       <Paperclip width={26} height={62} className="absolute -top-[22px] right-[28px] z-10" />
 
       <div className="relative flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pl-[44px] sm:pl-[64px]">
