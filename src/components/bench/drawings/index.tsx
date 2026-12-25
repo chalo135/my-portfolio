@@ -181,7 +181,8 @@ export function Postmark(props: DrawingProps) {
   )
 }
 
-/* --- arrows: stroke accent, width 3, round caps, no fill -------------------- */
+/* --- arrows: stroke accent, width 3, round caps, no fill --------------------
+   Each draws itself once: the line, then its head. */
 
 export type ArrowName = 'arrow-curve' | 'arrow-down' | 'arrow-up'
 
@@ -205,18 +206,18 @@ export function Arrow({ name, ...props }: DrawingProps & { name: ArrowName }) {
     >
       {name === 'arrow-curve' ? (
         <>
-          <path d="M4 26C20 30 40 24 54 8" />
-          <path d="M42 8h12v12" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '600ms' }} d="M4 26C20 30 40 24 54 8" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '960ms' }} d="M42 8h12v12" />
         </>
       ) : name === 'arrow-down' ? (
         <>
-          <path d="M8 4C30 10 38 26 30 46" />
-          <path d="M20 38l10 9 8-11" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '600ms' }} d="M8 4C30 10 38 26 30 46" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '960ms' }} d="M20 38l10 9 8-11" />
         </>
       ) : (
         <>
-          <path d="M15 36V6" />
-          <path d="M6 14l9-9 9 9" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '600ms' }} d="M15 36V6" />
+          <path className="draw-in" pathLength={1} style={{ animationDelay: '960ms' }} d="M6 14l9-9 9 9" />
         </>
       )}
     </svg>

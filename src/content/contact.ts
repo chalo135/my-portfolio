@@ -24,6 +24,9 @@ export interface ContactCopy {
     messagePlaceholder: string
     submit: string
     helper: string
+    whatsapp: string
+    /** Replaces the helper once the email app has been asked to open. */
+    sent: string
     nameError: string
     messageError: string
     /** `{name}` becomes the sender's name. */
@@ -67,6 +70,11 @@ export function fill(template: string, values: Record<string, string>): string {
 export function mailtoUrl(email: string, subject: string, message: string, name: string): string {
   const body = `${message}\n\n${name}`
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+/** wa.me link with the message filled in, or undefined with no number. */
+export function whatsappUrl(text: string): string | undefined {
+  return contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}` : undefined
 }
 
 /* --- sticky notes ------------------------------------------------------------ */

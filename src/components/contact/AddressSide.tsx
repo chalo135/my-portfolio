@@ -22,7 +22,7 @@ export default function AddressSide({
         label={copy.stamp.label}
         labelPending={copy.stamp.labelPending}
       />
-      <Postmark width={96} height={96} className="absolute right-[120px] top-[96px] opacity-55" />
+      <Postmark data-postmark width={96} height={96} className="absolute right-[120px] top-[96px] opacity-55" />
 
       {/* 180px from the top of the side, padding included. */}
       <address className="mt-[156px] flex flex-col gap-3 not-italic min-[480px]:mt-[144px]">

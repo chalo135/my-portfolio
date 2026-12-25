@@ -12,6 +12,8 @@ export const contactContent: ContactCopy = {
     messagePlaceholder: 'Tell me about the role or project.',
     submit: 'Open in your email app',
     helper: 'This opens your email app with your note filled in.',
+    whatsapp: 'Send on WhatsApp',
+    sent: "Your email app should be open now. If it isn't, send the same note on WhatsApp.",
     nameError: 'Add your name.',
     messageError: 'Write a message.',
     subjects: {

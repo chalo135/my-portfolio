@@ -12,6 +12,8 @@ export const contactContent: ContactCopy = {
     messagePlaceholder: 'Niambie kuhusu kazi au mradi.',
     submit: 'Fungua kwenye programu ya barua pepe',
     helper: 'Hii inafungua programu yako ya barua pepe ikiwa na ujumbe wako tayari.',
+    whatsapp: 'Tuma kwa WhatsApp',
+    sent: 'Programu yako ya barua pepe inapaswa kuwa imefunguka. Kama haijafunguka, tuma ujumbe huo huo kwa WhatsApp.',
     nameError: 'Weka jina lako.',
     messageError: 'Andika ujumbe.',
     subjects: {

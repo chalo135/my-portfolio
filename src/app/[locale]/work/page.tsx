@@ -4,10 +4,14 @@ import HandNote from '@/components/bench/HandNote'
 import StickyNote from '@/components/bench/StickyNote'
 import DeskReveal from '@/components/work/DeskReveal'
 import ProjectRow from '@/components/work/ProjectRow'
+import HireNote from '@/components/work/HireNote'
+import SalioTill from '@/components/work/SalioTill'
 import TechStickers from '@/components/work/TechStickers'
 import { pageMetadata } from '@/lib/page-meta'
 import { firstPublicFile } from '@/lib/public-file'
 import { isLocale } from '@/i18n/config'
+import { whatsappUrl } from '@/content/contact'
+import { localeHref } from '@/lib/locale-href'
 import { getWork, getWorkCopy, projectCount } from '@/content/work'
 
 export const generateMetadata = pageMetadata('work', '/work')
@@ -48,9 +52,17 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
               index={i}
               visitSite={copy.visitSite}
               opensNewTab={copy.opensNewTab}
-            />
+            >
+              {project.slug === 'salio' ? <SalioTill copy={copy.till} /> : null}
+            </ProjectRow>
           ))}
         </DeskReveal>
+
+        <HireNote
+          copy={copy.hire}
+          whatsappHref={whatsappUrl(copy.hire.whatsappText)}
+          contactHref={localeHref('/contact', locale)}
+        />
 
         <TechStickers heading={copy.techHeading} intro={copy.techIntro} />
       </div>

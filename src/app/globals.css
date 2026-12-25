@@ -200,6 +200,68 @@ h4 {
   }
 }
 
+/* The day / night ink splash. lib/theme-wipe.ts animates the clip-path of the
+   new theme; the browser's own crossfade is switched off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Hidden until the ink starts, so the new theme can't flash up early. */
+.theme-wipe::view-transition-new(root) {
+  clip-path: circle(0);
+}
+
+.theme-wipe,
+.theme-wipe *,
+.theme-wipe *::before,
+.theme-wipe *::after {
+  transition: none !important;
+}
+
+/* Lines that draw themselves: the handwritten arrows and the ticks. The gap is
+   a little longer than the line so its round cap can't show early. */
+@media (prefers-reduced-motion: no-preference) {
+  .draw-in {
+    stroke-dasharray: 1 1.2;
+    animation: draw-in 420ms ease-out both;
+  }
+
+  .screen-in {
+    animation: screen-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Footer links: the underline sweeps in from the left. */
+.sweep {
+  background: linear-gradient(currentColor, currentColor) left calc(50% + 0.75em) / 0 1.5px no-repeat;
+  transition: background-size 220ms ease-out, color 150ms ease-out;
+}
+
+.sweep:hover,
+.sweep:focus-visible {
+  background-size: 100% 1.5px;
+}
+
 /* Bench objects lift 6px on hover, on fine pointers only, and not at all
    under reduced motion. `translate` is separate from `transform`, so the
    tilt set inline is untouched. */

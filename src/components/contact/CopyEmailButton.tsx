@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { pillClasses } from '@/components/bench/Pill'
+import DrawnTick from '@/components/bench/DrawnTick'
 import { cn } from '@/lib/utils'
 
 /** Copies the email address; the label reads `Copied` for two seconds. */
@@ -38,6 +39,7 @@ export default function CopyEmailButton({
         onClick={onClick}
         className={cn(pillClasses('default'), 'mt-2 self-start bg-[#2A2622] text-sticky-yellow hover:bg-[#2A2622]/90')}
       >
+        {copied ? <DrawnTick size={16} /> : null}
         {copied ? copiedLabel : label}
       </button>
       <span aria-live="polite" className="sr-only">

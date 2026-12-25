@@ -11,6 +11,7 @@ import Tape from '@/components/bench/Tape'
 import { localeHref } from '@/lib/locale-href'
 import { logo } from '@/content/site'
 import HeroCard from './HeroCard'
+import LaptopScreen from './LaptopScreen'
 import StaticCard from './StaticCard'
 
 // Shown from 900px. Between 900 and 1199px the sheet and the card leave little
@@ -30,11 +31,14 @@ export default function Desk({
   copy,
   status,
   photo,
+  shots,
 }: {
   locale: Locale
   copy: HomeContent
   status: string
   photo?: string
+  /** Project screenshots for the laptop's screen. */
+  shots: string[]
 }) {
   return (
     <div className="relative mx-auto flex max-w-[1360px] flex-col items-center px-4 pb-10 pt-6 min-[900px]:block min-[900px]:h-[780px] min-[900px]:overflow-x-clip min-[900px]:p-0">
@@ -67,7 +71,9 @@ export default function Desk({
         className={`${onDesk} absolute left-[36%] top-[68%] z-[5] rounded-[12px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg min-[1200px]:left-[47%] min-[1200px]:top-[64%]`}
         style={{ width: 364, height: 240 }}
       >
-        <BenchObject name="laptop" width={364} height={240} tilt={-4} position="relative" />
+        <BenchObject name="laptop" width={364} height={240} tilt={-4} position="relative">
+          <LaptopScreen shots={shots} />
+        </BenchObject>
       </Link>
 
       <div className={`${onDesk} absolute left-[1%] top-[82%] z-[5] min-[1200px]:left-[22%]`}>

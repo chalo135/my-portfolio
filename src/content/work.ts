@@ -23,6 +23,41 @@ export interface WorkProject {
   tilt: number
 }
 
+/** The Salio till. The numbers are in SalioTill.tsx. */
+export interface TillCopy {
+  intro: string
+  button: string
+  /** Handwritten, lower case. */
+  note: string
+  shop: string
+  saleNumber: string
+  item: string
+  total: string
+  left: string
+  books: string
+  account: string
+  debit: string
+  credit: string
+  cash: string
+  sales: string
+  costOfGoods: string
+  stockAccount: string
+  balanced: string
+  demo: string
+  /** For screen readers. `{left}` and `{total}` are filled in. */
+  announce: string
+}
+
+/** The note under the last project. */
+export interface HireCopy {
+  heading: string
+  body: string
+  whatsapp: string
+  contact: string
+  /** The message WhatsApp opens with. */
+  whatsappText: string
+}
+
 export interface WorkCopy {
   heading: string
   /** Handwritten, lower case. */
@@ -33,6 +68,8 @@ export interface WorkCopy {
   opensNewTab: string
   techHeading: string
   techIntro: string
+  till: TillCopy
+  hire: HireCopy
   /** Per slug: title, descriptor and screenshot alt text. */
   projects: Record<string, { title: string; descriptor: string; imageAlt: string }>
 }

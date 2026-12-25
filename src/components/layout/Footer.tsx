@@ -5,7 +5,7 @@ import type { Locale } from '@/i18n/config'
 import { InstagramIcon, XIcon } from '@/components/bench/BrandIcons'
 
 const linkClass =
-  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-fg underline-offset-4 transition-colors duration-150 ease-out hover:underline [overflow-wrap:anywhere]'
+  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-fg sweep [overflow-wrap:anywhere]'
 
 /** One wrapping row under a dashed rule: name and year, the four links,
  *  email and GitHub. */

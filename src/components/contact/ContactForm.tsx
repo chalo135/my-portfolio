@@ -3,13 +3,29 @@
 import { useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import Paper from '@/components/bench/Paper'
 import Pill, { pillClasses } from '@/components/bench/Pill'
-import { fill, mailtoUrl, topics, type ContactCopy, type Topic } from '@/content/contact'
+import { fill, mailtoUrl, topics, whatsappUrl, type ContactCopy, type Topic } from '@/content/contact'
+import { contact } from '@/content/site'
 import { cn } from '@/lib/utils'
+import { prefersCalm } from '@/lib/use-seen'
 
 // The rule is 55% ink (3.5:1 on paper). Focus keeps the global ink ring and
 // turns the rule crimson; the 6px top margin keeps the ring off the label.
 const fieldClasses =
   'mt-1.5 w-full rounded-none border-0 border-b-2 border-fg/55 bg-transparent px-[2px] py-[10px] text-[17px] text-paper-ink placeholder:text-fg-muted transition-colors duration-150 focus:border-accent focus-visible:outline-offset-1'
+
+/** The postmark comes down on the stamp. */
+function stampIt(form: HTMLElement | null) {
+  const mark = form?.querySelector('[data-postmark]')
+  if (!mark || prefersCalm()) return
+  mark.animate(
+    [
+      { transform: 'translate(40px, -46px) scale(2) rotate(-24deg)', opacity: 0 },
+      { transform: 'translate(26px, -20px) scale(0.94) rotate(-9deg)', opacity: 1, offset: 0.55 },
+      { transform: 'translate(26px, -20px) scale(1) rotate(-9deg)', opacity: 0.9 },
+    ],
+    { duration: 420, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' }
+  )
+}
 
 /**
  * The postcard. A form that posts nowhere: on a valid submit it opens the
@@ -27,12 +43,14 @@ export default function ContactForm({
   const id = useId()
   const nameId = `${id}-name`
   const messageId = `${id}-message`
+  const formRef = useRef<HTMLFormElement>(null)
   const nameRef = useRef<HTMLInputElement>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
 
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
   const [topic, setTopic] = useState<Topic>(topics[0])
+  const [sent, setSent] = useState(false)
   const [errors, setErrors] = useState({ name: false, message: false })
 
   function onName(e: ChangeEvent<HTMLInputElement>) {
@@ -45,27 +63,42 @@ export default function ContactForm({
     if (errors.message) setErrors((prev) => ({ ...prev, message: false }))
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+  /** The trimmed note, or null after showing what's missing. */
+  function check() {
     const cleanName = name.trim()
     const cleanMessage = message.trim()
-    const next = { name: !cleanName, message: !cleanMessage }
-    setErrors(next)
-    if (next.name) {
-      nameRef.current?.focus()
-      return
-    }
-    if (next.message) {
-      messageRef.current?.focus()
-      return
-    }
-    const subject = fill(copy.subjects[topic], { name: cleanName })
-    window.location.href = mailtoUrl(email, subject, cleanMessage, cleanName)
+    setErrors({ name: !cleanName, message: !cleanMessage })
+    if (!cleanName) nameRef.current?.focus()
+    else if (!cleanMessage) messageRef.current?.focus()
+    else return { cleanName, cleanMessage, subject: fill(copy.subjects[topic], { name: cleanName }) }
+    return null
+  }
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const note = check()
+    if (!note) return
+    // The email app opens straight away; the postmark lands while it does.
+    stampIt(formRef.current)
+    setSent(true)
+    window.location.href = mailtoUrl(email, note.subject, note.cleanMessage, note.cleanName)
+  }
+
+  function onWhatsApp() {
+    const note = check()
+    if (!note) return
+    stampIt(formRef.current)
+    window.open(
+      whatsappUrl(`${note.subject}\n\n${note.cleanMessage}\n\n${note.cleanName}`),
+      '_blank',
+      'noopener,noreferrer'
+    )
   }
 
   return (
     <Paper
       as="form"
+      ref={formRef}
       tilt={-0.8}
       noValidate
       onSubmit={onSubmit}
@@ -150,10 +183,19 @@ export default function ContactForm({
         </div>
 
         <div className="flex flex-col items-start gap-3">
-          <Pill type="submit" variant="primary" className="min-h-[52px] px-[26px] py-2 text-center text-[16px] leading-tight">
-            {copy.submit}
-          </Pill>
-          <p className="text-[14px] text-fg-muted">{copy.helper}</p>
+          <div className="flex flex-wrap gap-3">
+            <Pill type="submit" variant="primary" className="min-h-[52px] px-[26px] py-2 text-center text-[16px] leading-tight">
+              {copy.submit}
+            </Pill>
+            {contact.whatsapp ? (
+              <Pill onClick={onWhatsApp} className="min-h-[52px] px-[22px] py-2 text-center text-[16px] leading-tight">
+                {copy.whatsapp}
+              </Pill>
+            ) : null}
+          </div>
+          <p aria-live="polite" className="text-[14px] text-fg-muted">
+            {sent ? copy.sent : copy.helper}
+          </p>
         </div>
       </div>
 

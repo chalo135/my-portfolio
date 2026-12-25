@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { publicFileExists } from '@/lib/public-file'
 import { drawings, type BenchName } from './drawings'
@@ -23,6 +23,7 @@ export default function BenchObject({
   position = 'absolute',
   className,
   style,
+  children,
 }: {
   name: BenchName
   width: number
@@ -34,6 +35,8 @@ export default function BenchObject({
   position?: 'absolute' | 'relative' | 'static'
   className?: string
   style?: CSSProperties
+  /** Laid over the drawing (not over a photo, whose shape is unknown). */
+  children?: ReactNode
 }) {
   const photo = `/bench/${name}.webp`
   const hasPhoto = publicFileExists(photo)
@@ -55,6 +58,7 @@ export default function BenchObject({
       ) : (
         <Drawing width={width} height={height} className="block" />
       )}
+      {hasPhoto ? null : children}
     </div>
   )
 }

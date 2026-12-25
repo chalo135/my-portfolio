@@ -6,7 +6,7 @@ import styles from './work.module.css'
 
 /**
  * The project list. On mount, when motion is allowed, it arms the rows
- * (hiding them) and places each one on the desk as it scrolls into view.
+ * (tilting them slightly) and settles each one as it scrolls into view.
  * One IntersectionObserver for all rows, once per row.
  */
 export default function DeskReveal({ children, className }: { children: ReactNode; className?: string }) {

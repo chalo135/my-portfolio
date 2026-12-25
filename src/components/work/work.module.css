@@ -1,34 +1,30 @@
-/* Work page motion. Every hidden state needs `.armed`, which DeskReveal adds
-   on mount only when motion is allowed, so with no JS or under reduced motion
-   the rows stay visible and tilted. */
+/* Work page motion. The projects are always visible: nothing fades. `.armed` is
+   added by DeskReveal on mount, only when motion is allowed. Until a row is
+   reached its print lies a little crooked; then it settles into place. */
 
 .print {
   transform: rotate(calc(var(--tilt) * 1deg));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Waiting to be placed. No transition here, so arming hides at once. */
   .armed .row:not(.placed) .print {
-    opacity: 0;
-    transform: translateY(70px) rotate(calc(var(--tilt) * -4deg)) scale(0.96);
+    transform: translateY(-14px) rotate(calc(var(--tilt) * -2.2deg)) scale(1.025);
   }
 
-  .armed .row:not(.placed) .text {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  /* Placed on the desk. */
   .armed .placed .print {
-    transition:
-      transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 500ms ease-out;
+    transition: transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1);
   }
 
-  .armed .placed .text {
-    transition:
-      transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 200ms,
-      opacity 700ms ease-out 200ms;
+  /* The hire note: held above the desk, then pressed down. */
+  .stuck {
+    transform-origin: 50% 0;
+    animation: stick 560ms cubic-bezier(0.3, 1.3, 0.6, 1) both;
+  }
+}
+
+@keyframes stick {
+  from {
+    transform: translateY(-34px) rotate(-7deg) scale(1.08);
   }
 }
 

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import Paper from '@/components/bench/Paper'
 import Tape from '@/components/bench/Tape'
@@ -14,11 +14,14 @@ export default function ProjectRow({
   index,
   visitSite,
   opensNewTab,
+  children,
 }: {
   project: WorkProject
   index: number
   visitSite: string
   opensNewTab: string
+  /** Full width, under the print and the text. */
+  children?: ReactNode
 }) {
   const swapped = index % 2 === 1
   const number = String(index + 1).padStart(2, '0')
@@ -80,6 +83,8 @@ export default function ProjectRow({
           </Pill>
         ) : null}
       </div>
+
+      {children}
     </li>
   )
 }

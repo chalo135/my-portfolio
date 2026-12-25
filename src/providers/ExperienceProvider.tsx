@@ -8,6 +8,8 @@ import {
   useCallback,
   useRef,
 } from 'react'
+import { flushSync } from 'react-dom'
+import { wipeTheme } from '@/lib/theme-wipe'
 
 export type Theme = 'dark' | 'light'
 
@@ -23,7 +25,8 @@ interface LenisLike {
 
 interface ExperienceContextValue {
   theme: Theme
-  toggleTheme: () => void
+  /** `from` is where the ink splash starts. Without it the theme just switches. */
+  toggleTheme: (from?: { x: number; y: number }) => void
   reducedMotion: boolean
   /** Pause/resume Lenis — used by the full-screen menu's scroll lock. */
   setScrollLocked: (locked: boolean) => void
@@ -100,16 +103,19 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
     }
   }, [reducedMotion])
 
-  const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const next: Theme = prev === 'dark' ? 'light' : 'dark'
+  const toggleTheme = useCallback((from?: { x: number; y: number }) => {
+    const root = document.documentElement
+    wipeTheme(() => {
+      // Read when it runs, so quick double clicks can't work from a stale value.
+      const next: Theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
+      root.setAttribute('data-theme', next)
+      flushSync(() => setThemeState(next))
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next)
       } catch {
-        // Private mode / storage disabled — the choice just won't persist.
+        // Private mode / storage disabled: the choice just won't persist.
       }
-      return next
-    })
+    }, from)
   }, [])
 
   const setScrollLocked = useCallback((locked: boolean) => {
