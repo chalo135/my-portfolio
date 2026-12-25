@@ -3,20 +3,24 @@ import type { PagesContent } from './pages'
 export const pagesContent: PagesContent = {
   meta: {
     home: {
-      title: 'Charles Ndirangu | Software developer in Nairobi',
-      description: 'I build websites and software for small businesses. Based in Nairobi, Kenya.',
+      title: 'Charles Ndirangu (Chalo) | Software Developer in Nairobi',
+      description:
+        "I'm Charles Ndirangu Mwangi, a software developer in Nairobi, Kenya. I build online shops with M-Pesa checkout and point-of-sale systems.",
     },
     work: {
-      title: 'Work | Charles Ndirangu',
-      description: "Projects I've built and the tools I use.",
+      title: 'Projects: POS and M-Pesa Shops | Charles Ndirangu',
+      description:
+        'Six projects by Charles Ndirangu: the Salio point of sale, online shops with M-Pesa checkout, and an app that spots coffee leaf rust.',
     },
     about: {
-      title: 'About | Charles Ndirangu',
-      description: 'About Charles Ndirangu, a software developer in Nairobi.',
+      title: 'About Charles Ndirangu (Chalo), Software Developer',
+      description:
+        'Charles Ndirangu Mwangi builds software for small Kenyan businesses. BSc Computer Technology, Multimedia University of Kenya. Download my CV.',
     },
     contact: {
-      title: 'Contact | Charles Ndirangu',
-      description: 'Get in touch about a job or a project.',
+      title: 'Hire a Software Developer in Nairobi | Charles Ndirangu',
+      description:
+        'Hiring, or need a website, online shop or point of sale in Kenya? Email or WhatsApp Charles Ndirangu in Nairobi.',
     },
   },
 

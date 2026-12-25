@@ -8,7 +8,7 @@ const linkClass =
   'inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-fg sweep [overflow-wrap:anywhere]'
 
 /** One wrapping row under a dashed rule: name and year, the four links,
- *  email and GitHub. */
+ *  email, GitHub and LinkedIn. */
 export default function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear()
   const { site, footerItems, ui } = getSite(locale)
@@ -43,6 +43,13 @@ export default function Footer({ locale }: { locale: Locale }) {
             <li>
               <a href={contact.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 GitHub
+              </a>
+            </li>
+          ) : null}
+          {contact.linkedin ? (
+            <li>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                LinkedIn
               </a>
             </li>
           ) : null}

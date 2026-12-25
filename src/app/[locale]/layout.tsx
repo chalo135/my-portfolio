@@ -3,13 +3,15 @@ import { notFound } from 'next/navigation'
 import '../globals.css'
 import { fontVariables } from '../fonts'
 import { ExperienceProvider } from '@/providers/ExperienceProvider'
-import { getSite, contact } from '@/content/site'
+import JsonLd from '@/components/seo/JsonLd'
+import { getSite } from '@/content/site'
 import { getPages } from '@/content/pages'
 import { siteUrl } from '@/lib/site-url'
-import { alternatesFor, pageUrl } from '@/lib/alternates'
+import { alternatesFor } from '@/lib/alternates'
 import { socialMetadata } from '@/lib/page-meta'
 import { publicFileExists } from '@/lib/public-file'
-import { locales, isLocale, localeTags, type Locale } from '@/i18n/config'
+import { siteGraph } from '@/lib/structured-data'
+import { locales, isLocale, localeTags } from '@/i18n/config'
 
 /** Both locales prerender; there is no runtime locale negotiation anywhere. */
 export function generateStaticParams() {
@@ -26,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
-  const { site, meta } = getSite(locale)
+  const { site } = getSite(locale)
   const home = getPages(locale).meta.home
 
   return {
@@ -36,7 +38,6 @@ export async function generateMetadata({
       template: `%s | ${site.name}`,
     },
     description: home.description,
-    keywords: meta.keywords,
     authors: [{ name: site.name }],
     alternates: alternatesFor('/', locale),
     robots: { index: true, follow: true },
@@ -46,52 +47,6 @@ export async function generateMetadata({
 
 /** The portrait, only when the file is in public/ at build time. */
 const PHOTO = '/me/chalo.jpg'
-
-/**
- * JSON-LD for search engines: who the site is about, and the site itself.
- * Built only from src/content/site.ts. Public profile facts only: no email,
- * phone number or other personal details.
- */
-function structuredData(locale: Locale): string {
-  const { site } = getSite(locale)
-  const personId = `${siteUrl}/#person`
-  const [locality, country] = site.location.split(',').map((part) => part.trim())
-  const sameAs = [contact.github, contact.linkedin].filter(
-    (url): url is string => typeof url === 'string' && url.length > 0
-  )
-
-  const graph = [
-    {
-      '@type': 'Person',
-      '@id': personId,
-      name: site.name,
-      jobTitle: site.role,
-      url: pageUrl(locale, '/'),
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: locality,
-        ...(country ? { addressCountry: country } : {}),
-      },
-      ...(publicFileExists(PHOTO) ? { image: `${siteUrl}${PHOTO}` } : {}),
-      ...(sameAs.length > 0 ? { sameAs } : {}),
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteUrl}/#website`,
-      name: site.name,
-      url: pageUrl(locale, '/'),
-      inLanguage: localeTags[locale],
-      description: site.description,
-      author: { '@id': personId },
-    },
-  ]
-
-  // "<" is escaped so no string in the copy can close the script tag.
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
-    /</g,
-    '\\u003c'
-  )
-}
 
 export const viewport: Viewport = {
   // The steel desk (--bg-rgb, light). One value: the site opens light for
@@ -133,10 +88,7 @@ export default async function LocaleLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: structuredData(locale) }}
-        />
+        <JsonLd graph={siteGraph(locale, publicFileExists(PHOTO) ? PHOTO : undefined)} />
       </head>
       <body className="bg-bg text-fg antialiased">
         <a

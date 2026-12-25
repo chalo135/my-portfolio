@@ -6,12 +6,10 @@ export const siteContent: SiteContent = {
     role: 'Msanidi programu',
     location: 'Nairobi, Kenya',
     description: 'Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya. Niko Nairobi, Kenya.',
-    ogLine: 'Msanidi programu jijini Nairobi',
+    ogLine: 'Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya.',
+    personDescription:
+      'Msanidi programu jijini Nairobi, Kenya, anayetengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo.',
     status: 'Ninapatikana sasa kwa kazi ya kudumu na kazi huru.',
-  },
-
-  meta: {
-    keywords: ['Charles Ndirangu', 'Msanidi programu', 'Nairobi', 'Kenya'],
   },
 
   ui: {

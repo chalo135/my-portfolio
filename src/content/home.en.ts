@@ -11,6 +11,7 @@ export const homeContent: HomeContent = {
   noteTug: 'give it a tug',
   notebookLabel: 'ideas',
   laptopLabel: 'See my projects',
+  recent: { heading: 'Recent work', all: 'See all {count} projects' },
   card: {
     name: 'CHARLES NDIRANGU',
     role: 'Software developer',

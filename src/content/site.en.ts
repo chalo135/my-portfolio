@@ -6,12 +6,10 @@ export const siteContent: SiteContent = {
     role: 'Software developer',
     location: 'Nairobi, Kenya',
     description: 'I build online shops and point-of-sale systems for small Kenyan businesses. Based in Nairobi, Kenya.',
-    ogLine: 'Software developer in Nairobi',
+    ogLine: 'I build online shops and point-of-sale systems for small Kenyan businesses.',
+    personDescription:
+      'Software developer in Nairobi, Kenya, who builds online shops and point-of-sale systems for small businesses.',
     status: 'Available now for full-time roles and freelance work.',
-  },
-
-  meta: {
-    keywords: ['Charles Ndirangu', 'Software developer', 'Web developer', 'Nairobi', 'Kenya'],
   },
 
   ui: {

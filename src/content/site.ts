@@ -22,8 +22,10 @@ export interface SiteIdentity {
   role: string
   location: string
   description: string
-  /** The OG card's second line. */
+  /** On the share image, under the name and role. */
   ogLine: string
+  /** One line about Charles in the third person, for search engines. */
+  personDescription: string
   /** Shown by StatusLine on Home and Contact. */
   status: string
 }
@@ -45,7 +47,6 @@ export interface UiCopy {
 
 export interface SiteContent {
   site: SiteIdentity
-  meta: { keywords: string[] }
   ui: UiCopy
   /** Header pills. The logo is the link home. */
   navItems: NavItem[]
@@ -78,8 +79,15 @@ export const contact = {
 export const logo = 'chalo'
 
 /**
- * Every static route, without a locale prefix. The single source of truth for
- * the sitemap, which scripts/check-links.mjs then walks. Paths are not localized, so the
- * locale toggle can swap the prefix and land on the same page.
+ * The four main pages, without a locale prefix, and the day each one's content
+ * last changed (YYYY-MM-DD). Change the date when you change the page's words
+ * or pictures, not on every build: search engines stop trusting a date that is
+ * always today. Paths are not localized, so the locale toggle can swap the
+ * prefix and land on the same page. The project pages are in projects.ts.
  */
-export const routePaths = ['/', '/work', '/about', '/contact'] as const
+export const routes = [
+  { path: '/', updated: '2026-12-25' },
+  { path: '/work', updated: '2026-12-25' },
+  { path: '/about', updated: '2026-12-25' },
+  { path: '/contact', updated: '2026-12-25' },
+]

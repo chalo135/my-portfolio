@@ -48,6 +48,7 @@ export default function ProjectRow({
               alt={project.image.alt}
               width={1600}
               height={800}
+              sizes="(min-width: 1240px) 650px, (min-width: 860px) 55vw, 100vw"
               className="block aspect-[2/1] h-auto w-full object-cover"
             />
           ) : (

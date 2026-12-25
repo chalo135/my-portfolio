@@ -3,10 +3,13 @@ import PageShell from '@/components/layout/PageShell'
 import Pill from '@/components/bench/Pill'
 import { DownloadIcon } from '@/components/bench/Icons'
 import AboutPhoto from '@/components/about/AboutPhoto'
+import JsonLd from '@/components/seo/JsonLd'
 import AboutNotebook from '@/components/about/AboutNotebook'
 import { cvHref, getAboutCopy } from '@/content/about'
+import { getPages } from '@/content/pages'
 import { publicFileExists } from '@/lib/public-file'
 import { pageMetadata } from '@/lib/page-meta'
+import { profileGraph } from '@/lib/structured-data'
 import { isLocale, localeTags } from '@/i18n/config'
 
 export const generateMetadata = pageMetadata('about', '/about')
@@ -27,6 +30,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <PageShell locale={locale}>
+      <JsonLd graph={profileGraph(locale, getPages(locale).meta.about.title)} />
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-start gap-x-20 gap-y-16 px-4 pb-[110px] pt-[50px] sm:px-10">
         <AboutPhoto alt={copy.photoAlt} caption={copy.photoCaption} />
 

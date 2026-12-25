@@ -33,9 +33,10 @@ function hasWebGL() {
 }
 
 /**
- * Renders the static card (passed in as children) first. After mount, only at
- * 900px and wider, with reduced motion off and WebGL available, it loads the
- * 3D card. Once that has drawn a frame, the static card fades out over 300ms.
+ * Renders the static card (passed in as children) first. Once the page has
+ * loaded and the browser is idle, only at 900px and wider, with reduced motion
+ * off and WebGL available, it loads the 3D card. Phones never fetch it, and
+ * never pay for the WebGL check either. Once that has drawn a frame, the static card fades out over 300ms.
  * The static card stays in the DOM for screen readers either way.
  */
 export default function HeroCard({
@@ -56,16 +57,27 @@ export default function HeroCard({
   useEffect(() => {
     const wide = window.matchMedia('(min-width: 900px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const webgl = hasWebGL()
+    let webgl: boolean | undefined
     const update = () => {
-      const ok = webgl && wide.matches && !calm.matches
+      const ok = wide.matches && !calm.matches && (webgl ??= hasWebGL())
       setEnabled(ok)
       if (!ok) setReady(false)
     }
-    update()
+    // The text and the static card come first.
+    let idle = 0
+    const whenIdle = () => {
+      // Safari has no requestIdleCallback.
+      if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(update, { timeout: 2000 })
+      else idle = window.setTimeout(update, 300)
+    }
+    if (document.readyState === 'complete') whenIdle()
+    else window.addEventListener('load', whenIdle, { once: true })
     wide.addEventListener('change', update)
     calm.addEventListener('change', update)
     return () => {
+      window.removeEventListener('load', whenIdle)
+      if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle)
       wide.removeEventListener('change', update)
       calm.removeEventListener('change', update)
     }

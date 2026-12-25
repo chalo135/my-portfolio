@@ -101,11 +101,15 @@ export default function Navigation({ locale }: { locale: Locale }) {
     }
   }, [open, close, setScrollLocked])
 
+  /** On the page itself, or on one below it (/work/salio lights up Work). */
   const isActive = (href: string) => {
     const full = localeHref(href, locale)
     if (href === '/') return pathname === full
     return pathname === full || pathname.startsWith(full + '/')
   }
+
+  const ariaCurrent = (href: string) =>
+    pathname === localeHref(href, locale) ? ('page' as const) : isActive(href) ? ('true' as const) : undefined
 
   return (
     <header className="relative z-50 px-4 py-[18px] sm:px-10">
@@ -115,7 +119,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
       >
         <Link
           href={localeHref('/', locale)}
-          aria-current={isActive('/') ? 'page' : undefined}
+          aria-current={ariaCurrent('/')}
           className="inline-flex min-h-[44px] items-center font-hand text-[38px] font-bold leading-none text-fg"
         >
           {logo}
@@ -131,7 +135,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
                   <Pill
                     href={localeHref(item.href, locale)}
                     variant={active ? 'active' : 'default'}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={ariaCurrent(item.href)}
                     icon={item.icon ? icons[item.icon]() : undefined}
                   >
                     {item.label}
@@ -180,7 +184,7 @@ export default function Navigation({ locale }: { locale: Locale }) {
                   href={localeHref(item.href, locale)}
                   tabIndex={open ? 0 : -1}
                   variant={active ? 'active' : 'default'}
-                  aria-current={active ? 'page' : undefined}
+                  aria-current={ariaCurrent(item.href)}
                   icon={nav?.icon ? icons[nav.icon]() : undefined}
                   className="min-h-[52px] px-6 text-xl"
                 >

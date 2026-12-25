@@ -28,6 +28,8 @@ export interface HomeContent {
   notebookLabel: string
   /** Accessible name of the laptop link. */
   laptopLabel: string
+  /** The prints below the desk. `{count}` becomes the number of projects. */
+  recent: { heading: string; all: string }
   card: HomeCard
 }
 

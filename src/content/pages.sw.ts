@@ -3,20 +3,24 @@ import type { PagesContent } from './pages'
 export const pagesContent: PagesContent = {
   meta: {
     home: {
-      title: 'Charles Ndirangu | Msanidi programu jijini Nairobi',
-      description: 'Ninatengeneza tovuti na programu kwa biashara ndogo. Niko Nairobi, Kenya.',
+      title: 'Charles Ndirangu (Chalo) | Msanidi Programu Nairobi',
+      description:
+        'Mimi ni Charles Ndirangu Mwangi, msanidi programu jijini Nairobi, Kenya. Ninatengeneza maduka ya mtandaoni yenye malipo ya M-Pesa na mifumo ya mauzo.',
     },
     work: {
-      title: 'Kazi | Charles Ndirangu',
-      description: 'Miradi niliyotengeneza na zana ninazotumia.',
+      title: 'Miradi: Mifumo ya Mauzo na Maduka ya M-Pesa | Charles Ndirangu',
+      description:
+        'Miradi sita ya Charles Ndirangu: mfumo wa mauzo wa Salio, maduka ya mtandaoni yenye malipo ya M-Pesa, na programu inayotambua kutu ya majani ya kahawa.',
     },
     about: {
-      title: 'Kuhusu | Charles Ndirangu',
-      description: 'Kuhusu Charles Ndirangu, msanidi programu jijini Nairobi.',
+      title: 'Kuhusu Charles Ndirangu (Chalo), Msanidi Programu',
+      description:
+        'Charles Ndirangu Mwangi hutengeneza programu kwa biashara ndogo za Kenya. BSc ya Teknolojia ya Kompyuta, Chuo Kikuu cha Multimedia cha Kenya. Pakua CV yangu.',
     },
     contact: {
-      title: 'Mawasiliano | Charles Ndirangu',
-      description: 'Wasiliana nami kuhusu kazi au mradi.',
+      title: 'Ajiri Msanidi Programu Nairobi | Charles Ndirangu',
+      description:
+        'Unaajiri, au unahitaji tovuti, duka la mtandaoni au mfumo wa mauzo Kenya? Mwandikie Charles Ndirangu kwa barua pepe au WhatsApp.',
     },
   },
 
