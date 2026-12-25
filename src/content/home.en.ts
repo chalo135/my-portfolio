@@ -2,7 +2,7 @@ import type { HomeContent } from './home'
 
 export const homeContent: HomeContent = {
   heading: "Hi, I'm Chalo.",
-  intro: "I'm a software developer in Nairobi. I build websites and software for small businesses.",
+  intro: "I'm Charles Ndirangu, a software developer in Nairobi. I build online shops and point-of-sale systems for small Kenyan businesses.",
   ctaWork: 'See my projects',
   ctaContact: 'Contact me',
   sticky: ['Nairobi,', 'Kenya'],

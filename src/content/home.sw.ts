@@ -3,7 +3,7 @@ import type { HomeContent } from './home'
 // Place names and the name on the card are not translated.
 export const homeContent: HomeContent = {
   heading: 'Habari, mimi ni Chalo.',
-  intro: 'Mimi ni msanidi programu jijini Nairobi. Ninatengeneza tovuti na programu kwa biashara ndogo.',
+  intro: 'Mimi ni Charles Ndirangu, msanidi programu jijini Nairobi. Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya.',
   ctaWork: 'Tazama miradi yangu',
   ctaContact: 'Wasiliana nami',
   sticky: ['Nairobi,', 'Kenya'],

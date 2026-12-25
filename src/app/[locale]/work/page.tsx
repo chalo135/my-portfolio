@@ -40,7 +40,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
             // Under 360px it would cover the heading, so it sits above it.
             className="absolute right-0 top-10 max-[359px]:top-[-22px] px-[18px] py-[14px] whitespace-nowrap font-hand text-[26px] font-bold leading-none"
           >
-            {copy.sticky.replace('{count}', projectCount())}
+            {copy.sticky.replace('{count}', String(projectCount))}
           </StickyNote>
         </section>
 
@@ -50,6 +50,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
               key={project.slug}
               project={project}
               index={i}
+              builtWith={copy.builtWith}
               visitSite={copy.visitSite}
               opensNewTab={copy.opensNewTab}
             >

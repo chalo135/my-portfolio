@@ -5,9 +5,9 @@ export const siteContent: SiteContent = {
     name: 'Charles Ndirangu',
     role: 'Software developer',
     location: 'Nairobi, Kenya',
-    description: 'I build websites and software for small businesses. Based in Nairobi, Kenya.',
+    description: 'I build online shops and point-of-sale systems for small Kenyan businesses. Based in Nairobi, Kenya.',
     ogLine: 'Software developer in Nairobi',
-    status: 'Open to full-time roles and freelance work.',
+    status: 'Available now for full-time roles and freelance work.',
   },
 
   meta: {

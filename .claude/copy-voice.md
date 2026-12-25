@@ -11,9 +11,10 @@ Nothing else: no new numbers, clients, results, titles, years or skill levels.
 - Based in Nairobi and Nyeri, Kenya.
 - BSc Computer Technology, Multimedia University of Kenya. Graduated in 2026.
 - Freelance software developer since April 2025.
-- Operations in the family business since May 2023.
-- Network support attachment at Fiberlink (a separate attachment he attended,
-  not part of the family business).
+- Serves customers at his family's motorcycle spare-parts shop.
+- Charles has no plumbing or bio-digester business. Never mention one.
+- Network attachment at Fiberlink in 2024 (a separate attachment he attended,
+  not part of the family shop).
 - Customer service certificate, Griffin Global Bootcamp, September 2026.
 - ALX Data and AI Literacy, finished in 2026.
 - Works in Power BI.
@@ -114,8 +115,8 @@ Rules that follow from that:
 | Sounds like AI | Sounds like a person |
 |---|---|
 | I'm a passionate full-stack developer crafting seamless, scalable digital experiences that empower businesses to thrive. | I'm a software engineer in Nairobi. I build point-of-sale, ERPs and accounting software for small Kenyan businesses. |
-| Leveraged cutting-edge technologies to deliver a robust e-commerce solution. | I build cutting - edge technologies that deliver solutions to kenyan businesses |
-| Security isn't an afterthought — it's woven into every layer of what I build. | i priotize security  and it is woven into every layer of what i build
+| Leveraged cutting-edge technologies to deliver a robust e-commerce solution. | I added M-Pesa, PayPal and card payments to an online clothing shop. |
+| Security isn't an afterthought — it's woven into every layer of what I build. | Customers can only open their own orders. I closed the hole that let someone change a number in a link and read another person's. |
 | Let's build something amazing together! | Hiring, or have a project in mind? Email me. |
 | A results-driven engineer with a love for clean code. | (Cut. It says nothing.) |
 

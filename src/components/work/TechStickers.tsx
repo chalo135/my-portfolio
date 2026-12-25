@@ -20,20 +20,14 @@ export default function TechStickers({ heading, intro }: { heading: string; intr
             style={{ '--tilt': stickerTilts[i % stickerTilts.length] } as CSSProperties}
           >
             <span className="surface-light flex h-[84px] w-[84px] items-center justify-center rounded-full bg-paper shadow-disc">
-              {tech.icon ? (
-                <Image
-                  src={`/icons/tech/${tech.icon}.svg`}
-                  alt=""
-                  width={42}
-                  height={42}
-                  loading="lazy"
-                  className="h-[42px] w-[42px]"
-                />
-              ) : (
-                <span aria-hidden className="font-sans text-[20px] font-bold leading-none text-paper-ink">
-                  {tech.badge}
-                </span>
-              )}
+              <Image
+                src={`/icons/tech/${tech.icon}.svg`}
+                alt=""
+                width={42}
+                height={42}
+                loading="lazy"
+                className="h-[42px] w-[42px]"
+              />
             </span>
             <span className="mt-[10px] text-[14px] font-medium leading-tight">{tech.name}</span>
           </li>

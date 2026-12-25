@@ -1,18 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ageOn } from '@/content/about'
+import { monthsSince } from '@/content/about'
 
 /**
- * The age in whole years. The server renders it for the build date; after
- * mount it is worked out again for today, so a stale build still reads right
- * and hydration matches.
+ * Whole months since `from`. The server renders the count for the build date;
+ * after mount it is worked out again for today, so a stale build still reads
+ * right and hydration matches.
  */
-export default function AgeValue({ born, initial }: { born: string; initial: number }) {
-  const [age, setAge] = useState(initial)
-  useEffect(() => {
-    const now = ageOn(born, new Date())
-    if (Number.isFinite(now)) setAge(now)
-  }, [born])
-  return <>{age}</>
+export default function MonthsValue({ from, initial }: { from: string; initial: number }) {
+  const [months, setMonths] = useState(initial)
+  useEffect(() => setMonths(monthsSince(from, new Date())), [from])
+  return <>{months}</>
 }

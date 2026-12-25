@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Paper from '@/components/bench/Paper'
 import Tape from '@/components/bench/Tape'
 import Pill from '@/components/bench/Pill'
-import { ArrowUpRightIcon } from '@/components/bench/Icons'
+import HandNote from '@/components/bench/HandNote'
 import type { WorkProject } from '@/content/work'
 import { cn } from '@/lib/utils'
 import styles from './work.module.css'
@@ -12,19 +12,20 @@ import styles from './work.module.css'
 export default function ProjectRow({
   project,
   index,
+  builtWith,
   visitSite,
   opensNewTab,
   children,
 }: {
   project: WorkProject
   index: number
+  builtWith: string
   visitSite: string
   opensNewTab: string
   /** Full width, under the print and the text. */
   children?: ReactNode
 }) {
   const swapped = index % 2 === 1
-  const number = String(index + 1).padStart(2, '0')
 
   return (
     <li
@@ -62,20 +63,24 @@ export default function ProjectRow({
       </div>
 
       <div className={cn(styles.text, 'flex flex-col items-start gap-3')}>
-        <span aria-hidden className="font-hand text-[26px] font-bold leading-none text-accent">
-          {number}
-        </span>
+        {project.tag ? (
+          <HandNote size={26} decorative={false}>
+            {project.tag}
+          </HandNote>
+        ) : null}
         <h2 className="text-[clamp(32px,3.4vw,46px)] font-bold leading-[1.05] tracking-[-0.02em]">
           {project.title}
         </h2>
         <p className="text-[19px] leading-[1.5] text-fg-muted">{project.descriptor}</p>
+        <p className="text-[15px] leading-[1.5]">
+          <span className="text-fg-muted">{builtWith}:</span> {project.tech.join(', ')}
+        </p>
         {project.url ? (
           <Pill
             href={project.url}
             external
             target="_blank"
             rel="noopener noreferrer"
-            icon={<ArrowUpRightIcon />}
             className="mt-1"
           >
             {visitSite}

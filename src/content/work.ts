@@ -9,7 +9,11 @@ import { workContent as sw } from './work.sw'
 export interface WorkProject {
   slug: string
   title: string
+  /** Whose work it is, handwritten above the title. */
+  tag?: string
   descriptor: string
+  /** What it was built with. */
+  tech: string[]
   /** Live site. Only set for sites that load today. Never '#'. */
   url?: string
   /**
@@ -62,21 +66,25 @@ export interface WorkCopy {
   heading: string
   /** Handwritten, lower case. */
   note: string
-  /** Sticky note; `{count}` becomes the two-digit project count. */
+  /** Sticky note; `{count}` becomes the number of projects. */
   sticky: string
   visitSite: string
   opensNewTab: string
+  /** Before a project's list of tools. */
+  builtWith: string
   techHeading: string
   techIntro: string
   till: TillCopy
   hire: HireCopy
-  /** Per slug: title, descriptor and screenshot alt text. */
-  projects: Record<string, { title: string; descriptor: string; imageAlt: string }>
+  /** Per slug. Leave `tag` out when it isn't settled whose work it is, and
+   *  never call practice work a client's. */
+  projects: Record<string, { title: string; tag?: string; descriptor: string; imageAlt: string }>
 }
 
 interface ProjectBase {
   slug: string
   url?: string
+  tech: string[]
   panel: { bg: string; fg: string }
   tilt: number
 }
@@ -87,12 +95,12 @@ interface ProjectBase {
  * the connection. Add it back here when the site is up.
  */
 const projectBases: ProjectBase[] = [
-  { slug: 'salio', panel: { bg: '#17202A', fg: '#FFD966' }, tilt: -1.6 },
-  { slug: 'pharimz', panel: { bg: '#485461', fg: '#FFFFFF' }, tilt: 1.4 },
-  { slug: 'jade-wears', panel: { bg: '#FFC4BE', fg: '#17202A' }, tilt: -1.2 },
-  { slug: 'kahawa-smart', panel: { bg: '#1F7A4D', fg: '#FFFFFF' }, tilt: 1.8 },
-  { slug: 'car-moto', panel: { bg: '#C2CCD6', fg: '#17202A' }, tilt: -1.4 },
-  { slug: 'agrofert', panel: { bg: '#E3A92B', fg: '#17202A' }, tilt: 1.2 },
+  { slug: 'salio', tech: ['C#', '.NET', 'PostgreSQL'], panel: { bg: '#17202A', fg: '#FFD966' }, tilt: -1.6 },
+  { slug: 'pharimz', tech: ['React', 'Node.js', 'Supabase'], panel: { bg: '#485461', fg: '#FFFFFF' }, tilt: 1.4 },
+  { slug: 'jade-wears', tech: ['Next.js', 'TypeScript'], panel: { bg: '#FFC4BE', fg: '#17202A' }, tilt: -1.2 },
+  { slug: 'kahawa-smart', tech: ['Python', 'FastAPI', 'TensorFlow'], panel: { bg: '#1F7A4D', fg: '#FFFFFF' }, tilt: 1.8 },
+  { slug: 'car-moto', tech: ['Next.js', 'Supabase'], panel: { bg: '#C2CCD6', fg: '#17202A' }, tilt: -1.4 },
+  { slug: 'agrofert', tech: ['Next.js'], panel: { bg: '#E3A92B', fg: '#17202A' }, tilt: 1.2 },
 ]
 
 export const projectSlugs = projectBases.map((p) => p.slug)
@@ -119,27 +127,24 @@ export function getWork(
     return {
       ...base,
       title: text.title,
+      tag: text.tag,
       descriptor: text.descriptor,
       image: src ? { src, alt: text.imageAlt } : undefined,
     }
   })
 }
 
-/** Two digits: 6 → '06'. */
-export function projectCount(): string {
-  return String(projectBases.length).padStart(2, '0')
-}
+export const projectCount = projectBases.length
 
 /* --- tech stickers ---------------------------------------------------------- */
 
 export interface TechItem {
   name: string
-  /** Devicon folder; the icon is public/icons/tech/<icon>.svg. Absent → text badge. */
-  icon?: string
-  /** Shown in the disc when there is no icon. */
-  badge?: string
+  /** Devicon folder; the icon is public/icons/tech/<icon>.svg. */
+  icon: string
 }
 
+/** Only tools used on a project above, or being learned: `techIntro` says so. */
 export const techList: TechItem[] = [
   { name: 'React', icon: 'react' },
   { name: 'Next.js', icon: 'nextjs' },
@@ -154,14 +159,12 @@ export const techList: TechItem[] = [
   { name: '.NET', icon: 'dotnetcore' },
   { name: 'PostgreSQL', icon: 'postgresql' },
   { name: 'Supabase', icon: 'supabase' },
-  { name: 'Redis', icon: 'redis' },
   { name: 'Docker', icon: 'docker' },
   { name: 'Linux', icon: 'linux' },
   { name: 'Nginx', icon: 'nginx' },
   { name: 'Git', icon: 'git' },
   { name: 'GitHub Actions', icon: 'githubactions' },
   { name: 'TensorFlow', icon: 'tensorflow' },
-  { name: 'Power BI', badge: 'BI' },
 ]
 
 /** Sticker tilts, cycled. */

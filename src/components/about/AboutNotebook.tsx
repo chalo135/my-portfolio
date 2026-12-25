@@ -1,25 +1,23 @@
 import Paper from '@/components/bench/Paper'
 import { Paperclip } from '@/components/bench/drawings'
-import { aboutFacts, ageOn, daxLine, type FactRow } from '@/content/about'
-import AgeValue from './AgeValue'
+import { daxLine, firstClient, monthsSince, type AboutCopy, type FactKey } from '@/content/about'
+import MonthsValue from './MonthsValue'
 
-/**
- * Server component. A notebook page of facts. Only rows with a value render;
- * with no date of birth there is no Age row and no DAX line.
- */
+/** Server component. A notebook page of facts, with the DAX behind the last. */
 export default function AboutNotebook({
   title,
   updated,
-  rows,
+  labels,
+  values,
   buildDate,
 }: {
   title: string
   /** Already formatted, e.g. "Updated November 2026". */
   updated: string
-  rows: FactRow[]
+  labels: AboutCopy['labels']
+  values: AboutCopy['values']
   buildDate: Date
 }) {
-  const born = aboutFacts.born
   return (
     <Paper
       as="section"
@@ -38,34 +36,30 @@ export default function AboutNotebook({
         <p className="text-[12px] text-fg-muted">{updated}</p>
       </div>
 
-      {rows.length > 0 && (
-        <dl className="relative mt-2">
-          {rows.map((row) => (
-            <div
-              key={row.key}
-              className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-fg/[0.18] pb-1.5 pl-[44px] pt-2.5 sm:pl-[64px]"
-            >
-              <dt className="text-[13px] uppercase tracking-[0.08em] text-fg-muted">{row.label}</dt>
-              <dd className="ml-auto text-right font-hand text-[32px] font-bold leading-[1.1] text-paper-ink">
-                {row.key === 'age' && born ? (
-                  <AgeValue born={born} initial={ageOn(born, buildDate)} />
-                ) : (
-                  row.value
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <dl className="relative mt-2">
+        {(Object.keys(labels) as FactKey[]).map((key) => (
+          <div
+            key={key}
+            className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-fg/[0.18] pb-1.5 pl-[44px] pt-2.5 sm:pl-[64px]"
+          >
+            <dt className="text-[14px] text-fg-muted">{labels[key]}</dt>
+            <dd className="ml-auto text-right font-hand text-[32px] font-bold leading-[1.1] text-paper-ink">
+              {key === 'monthsIn' ? (
+                <MonthsValue from={firstClient} initial={monthsSince(firstClient, buildDate)} />
+              ) : (
+                values[key]
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      {born && (
-        <p
-          tabIndex={0}
-          className="relative ml-[44px] mt-3.5 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-fg-muted sm:ml-[64px]"
-        >
-          {daxLine}
-        </p>
-      )}
+      <p
+        tabIndex={0}
+        className="relative ml-[44px] mt-3.5 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-fg-muted sm:ml-[64px]"
+      >
+        {daxLine}
+      </p>
     </Paper>
   )
 }

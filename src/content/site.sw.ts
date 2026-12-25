@@ -5,9 +5,9 @@ export const siteContent: SiteContent = {
     name: 'Charles Ndirangu',
     role: 'Msanidi programu',
     location: 'Nairobi, Kenya',
-    description: 'Ninatengeneza tovuti na programu kwa biashara ndogo. Niko Nairobi, Kenya.',
+    description: 'Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya. Niko Nairobi, Kenya.',
     ogLine: 'Msanidi programu jijini Nairobi',
-    status: 'Niko tayari kwa kazi ya kudumu na kazi huru.',
+    status: 'Ninapatikana sasa kwa kazi ya kudumu na kazi huru.',
   },
 
   meta: {

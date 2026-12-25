@@ -2,7 +2,7 @@ import type { ContactCopy } from './contact'
 
 export const contactContent: ContactCopy = {
   heading: 'Tuzungumze',
-  intro: 'Unaajiri, au unahitaji kitu kitengenezwe? Nitumie ujumbe.',
+  intro: 'Unaajiri, au unahitaji kitu kitengenezwe? Nitumie ujumbe, nami nitakujibu kwa barua pepe au WhatsApp.',
   form: {
     nameLabel: 'Jina lako',
     namePlaceholder: 'Wanjiru Kamau',

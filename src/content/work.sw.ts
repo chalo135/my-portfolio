@@ -3,11 +3,12 @@ import type { WorkCopy } from './work'
 export const workContent: WorkCopy = {
   heading: 'Kazi',
   note: 'baadhi ya vitu nilivyotengeneza',
-  sticky: 'miradi ({count})',
+  sticky: 'miradi {count}',
   visitSite: 'Tembelea tovuti',
   opensNewTab: '(inafunguka kwenye kichupo kipya)',
+  builtWith: 'Zana',
   techHeading: 'Ninachotumia kazini',
-  techIntro: 'Lugha na zana ninazotumia zaidi.',
+  techIntro: 'Nilichotumia kwenye miradi iliyo hapo juu, pamoja na ninachojifunza sasa.',
   till: {
     intro: 'Ijaribu. Uuzaji mmoja unachapisha risiti, unapunguza stoku na kusasisha hesabu.',
     button: 'Uza brake pads',
@@ -39,33 +40,47 @@ export const workContent: WorkCopy = {
   projects: {
     salio: {
       title: 'Salio',
-      descriptor: 'Mfumo wa mauzo kwa biashara ndogo za Kenya',
-      imageAlt: 'Picha ya skrini ya Salio',
+      tag: 'bidhaa yangu mwenyewe',
+      descriptor:
+        'Mfumo wa mauzo kwa maduka madogo ya Kenya. Uuzaji, stoku na hesabu huhifadhiwa kwa pamoja, kwa hivyo hakuna daftari la pili la hesabu la kutunza.',
+      imageAlt:
+        'Skrini ya mauzo ya Salio: orodha ya vipuri upande wa kushoto na kikapu cha KES 5,550 chenye vitufe vya pesa taslimu, M-Pesa na mkopo',
     },
     pharimz: {
       title: 'Pharimz Creatives',
-      descriptor: 'Tovuti ya duka la mtandaoni la mavazi ya mtaani na ubunifu wa Kenya',
-      imageAlt: 'Picha ya skrini ya tovuti ya Pharimz Creatives',
+      tag: 'kazi ya mteja',
+      descriptor: 'Duka la mtandaoni la hoodie na jezi za mpira, lenye malipo ya M-Pesa, PayPal na kadi.',
+      imageAlt:
+        'Ukurasa wa kwanza wa Pharimz Creatives: jina la duka kwa herufi kubwa kando ya picha ya hoodie zilizotundikwa',
     },
     'jade-wears': {
       title: 'Jade Wears',
-      descriptor: 'Tovuti ya duka la mtandaoni la chapa ya mtindo wa maisha',
-      imageAlt: 'Picha ya skrini ya tovuti ya Jade Wears',
+      tag: 'kazi ya mteja',
+      descriptor:
+        'Duka la mtandaoni la manukato, madaftari, ndara na zawadi ndogo, lililopangwa ili wanunuzi watafute bidhaa kwa aina.',
+      imageAlt:
+        'Ukurasa wa kwanza wa Jade Wears: maneno "Little things that feel like you" kando ya picha ya manukato, daftari na ndara za manyoya',
     },
     'kahawa-smart': {
       title: 'Kahawa Smart',
-      descriptor: 'Programu inayotambua ugonjwa wa majani ya kahawa kutoka kwa picha',
-      imageAlt: 'Picha ya skrini ya Kahawa Smart',
+      tag: 'mradi wa chuo kikuu',
+      descriptor:
+        'Piga picha ya jani la kahawa, nayo inaangalia kama lina kutu ya majani. Kisha mshauri wa AI anaeleza la kufanya.',
+      imageAlt:
+        'Ukaguzi wa jani katika Kahawa Smart: picha ya jani la kahawa lenye madoa, jibu la Coffee Leaf Rust, na mazungumzo na mshauri wa AI',
     },
     'car-moto': {
       title: 'Car Moto',
-      descriptor: 'Tovuti ya muuzaji wa magari',
-      imageAlt: 'Picha ya skrini ya tovuti ya Car Moto',
+      descriptor:
+        'Tovuti ya muuzaji wa magari. Wanunuzi huangalia magari yaliyotumika na vipuri, kisha huuliza kupitia WhatsApp.',
+      imageAlt:
+        'Ukurasa wa kwanza wa muuzaji wa magari: maneno "Drive Your Dream. Own It Today." juu ya vitufe vya kutazama magari na vipuri',
     },
     agrofert: {
       title: 'AgroFert',
-      descriptor: 'Tovuti ya kampuni ya mbolea',
-      imageAlt: 'Picha ya skrini ya tovuti ya AgroFert',
+      descriptor: 'Tovuti ya kampuni inayotengeneza mbolea.',
+      imageAlt:
+        'Ukurasa wa kwanza wa kampuni ya mbolea: maneno "Growing stronger farms" kando ya mchoro wa mashamba ya kijani',
     },
   },
 }

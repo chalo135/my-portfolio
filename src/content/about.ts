@@ -1,14 +1,12 @@
-// The About page. Locale-independent facts live here; the copy and the
-// translatable notebook values live in about.en.ts / about.sw.ts.
-//
-// Every notebook value is optional: leave one out and its row disappears.
-// Without `born`, both the Age row and the DAX line disappear.
+// The About page. The words live in about.en.ts / about.sw.ts; the one fact
+// that is worked out rather than written, the months in, lives here.
 
 import type { Locale } from '@/i18n/config'
 import { aboutContent as en } from './about.en'
 import { aboutContent as sw } from './about.sw'
 
-export type FactKey = 'age' | 'height' | 'weight' | 'sex' | 'livesIn'
+/** The notebook rows, in the order each locale's `labels` lists them. */
+export type FactKey = 'livesIn' | 'buildingSince' | 'speaks' | 'learning' | 'monthsIn'
 
 export interface AboutCopy {
   heading: string
@@ -25,24 +23,15 @@ export interface AboutCopy {
   /** `{date}` becomes the build month, e.g. "November 2026". */
   updated: string
   labels: Record<FactKey, string>
-  /** Values that need translating. Leave one out to drop its row. */
-  values: { sex?: string; livesIn?: string }
+  /** `monthsIn` is worked out from `firstClient`. */
+  values: Record<Exclude<FactKey, 'monthsIn'>, string>
 }
 
-/** Facts that read the same in every language. */
-export const aboutFacts: {
-  /** YYYY-MM-DD. */
-  born?: string
-  height?: string
-  weight?: string
-} = {
-  born: '2003-09-10',
-  height: '5\'2" (157 cm)',
-  weight: '59 kg',
-}
+/** YYYY-MM. The month of the first freelance client. */
+export const firstClient = '2025-04'
 
-/** Shown under the notebook rows when there is a date of birth. Not translated. */
-export const daxLine = 'Age = INT ( YEARFRAC ( Chalo[Born], TODAY (), 1 ) )'
+/** Shown under the notebook rows. Not translated. */
+export const daxLine = 'Months in = DATEDIFF ( Chalo[FirstClient], TODAY (), MONTH )'
 
 export const photoSrc = '/me/chalo.jpg'
 export const cvHref = '/cv/charles-ndirangu-cv.pdf'
@@ -57,43 +46,11 @@ export function getAboutCopy(locale: Locale): AboutCopy {
 const NAIROBI_OFFSET_MS = 3 * 60 * 60 * 1000
 
 /**
- * Whole years between `birth` (YYYY-MM-DD) and the Nairobi calendar date of
- * `on`. Pure. The birthday counts from its own day; a 29 February birthday
- * counts from 1 March in other years. Returns NaN for a malformed date.
+ * Months from `from` (YYYY-MM) to the Nairobi calendar month of `on`, counted
+ * the way DATEDIFF counts them: the number of month ends in between.
  */
-export function ageOn(birth: string, on: Date): number {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birth)
-  if (!m) return NaN
-  const [by, bm, bd] = [Number(m[1]), Number(m[2]), Number(m[3])]
+export function monthsSince(from: string, on: Date): number {
+  const [year, month] = from.split('-').map(Number)
   const local = new Date(on.getTime() + NAIROBI_OFFSET_MS)
-  const y = local.getUTCFullYear()
-  const mo = local.getUTCMonth() + 1
-  const d = local.getUTCDate()
-  const beforeBirthday = mo < bm || (mo === bm && d < bd)
-  return y - by - (beforeBirthday ? 1 : 0)
-}
-
-export interface FactRow {
-  key: FactKey
-  label: string
-  value: string
-}
-
-/**
- * The notebook rows that have a value, in order. The Age row's value is the
- * age on `on`; the page re-renders it on the client.
- */
-export function getFactRows(locale: Locale, on: Date): FactRow[] {
-  const copy = dictionaries[locale]
-  const values: Record<FactKey, string | undefined> = {
-    age: aboutFacts.born ? String(ageOn(aboutFacts.born, on)) : undefined,
-    height: aboutFacts.height,
-    weight: aboutFacts.weight,
-    sex: copy.values.sex,
-    livesIn: copy.values.livesIn,
-  }
-  return (Object.keys(copy.labels) as FactKey[]).flatMap((key) => {
-    const value = values[key]
-    return value ? [{ key, label: copy.labels[key], value }] : []
-  })
+  return (local.getUTCFullYear() - year) * 12 + (local.getUTCMonth() + 1 - month)
 }

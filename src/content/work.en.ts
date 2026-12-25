@@ -3,11 +3,12 @@ import type { WorkCopy } from './work'
 export const workContent: WorkCopy = {
   heading: 'Work',
   note: "some of the things I've built",
-  sticky: 'projects ({count})',
+  sticky: '{count} projects',
   visitSite: 'Visit site',
   opensNewTab: '(opens in a new tab)',
+  builtWith: 'Built with',
   techHeading: 'What I work with',
-  techIntro: 'The languages and tools I use most.',
+  techIntro: "What I've used on the projects above, plus what I'm learning.",
   till: {
     intro: 'Try it. One sale prints the receipt, takes the item out of stock and updates the accounts.',
     button: 'Sell brake pads',
@@ -39,33 +40,46 @@ export const workContent: WorkCopy = {
   projects: {
     salio: {
       title: 'Salio',
-      descriptor: 'A point-of-sale system for small Kenyan businesses',
-      imageAlt: 'A screenshot of Salio',
+      tag: 'my own product',
+      descriptor:
+        "A point of sale for small Kenyan shops. The sale, the stock and the accounts are saved together, so there's no second set of books to keep.",
+      imageAlt:
+        "Salio's sales screen: a parts list on the left and a KES 5,550 cart with cash, M-Pesa and credit buttons",
     },
     pharimz: {
       title: 'Pharimz Creatives',
-      descriptor: 'An e-commerce website for Kenyan streetwear and design',
-      imageAlt: 'A screenshot of the Pharimz Creatives website',
+      tag: 'client work',
+      descriptor: 'An online shop for hoodies and football jerseys, with M-Pesa, PayPal and card checkout.',
+      imageAlt: "The Pharimz Creatives home page: the shop's name in large letters beside a photo of hoodies on hangers",
     },
     'jade-wears': {
       title: 'Jade Wears',
-      descriptor: 'An e-commerce website for a lifestyle brand',
-      imageAlt: 'A screenshot of the Jade Wears website',
+      tag: 'client work',
+      descriptor:
+        'An online shop for perfumes, notebooks, slippers and small gifts, sorted so shoppers can browse by category.',
+      imageAlt:
+        'The Jade Wears home page: the line "Little things that feel like you" beside a photo of perfume, a notebook and fluffy slippers',
     },
     'kahawa-smart': {
       title: 'Kahawa Smart',
-      descriptor: 'An app that spots coffee leaf disease from a photo',
-      imageAlt: 'A screenshot of Kahawa Smart',
+      tag: 'university project',
+      descriptor:
+        'Take a photo of a coffee leaf and it checks for leaf rust, then an AI advisor explains what to do next.',
+      imageAlt:
+        "Kahawa Smart's leaf scan: a photo of a spotted coffee leaf, the result Coffee Leaf Rust, and a chat with the AI advisor",
     },
     'car-moto': {
       title: 'Car Moto',
-      descriptor: 'A website for a car dealership',
-      imageAlt: 'A screenshot of the Car Moto website',
+      descriptor:
+        'A website for a car dealer. Buyers browse second-hand cars and spare parts, then ask about them on WhatsApp.',
+      imageAlt:
+        'The car dealer\'s home page: the line "Drive Your Dream. Own It Today." above buttons to browse cars and shop parts',
     },
     agrofert: {
       title: 'AgroFert',
-      descriptor: 'A website for a fertiliser company',
-      imageAlt: 'A screenshot of the AgroFert website',
+      descriptor: 'A company website for a fertilizer manufacturer.',
+      imageAlt:
+        'The fertilizer company\'s home page: the line "Growing stronger farms" beside a drawing of green fields',
     },
   },
 }

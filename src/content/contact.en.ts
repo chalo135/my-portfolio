@@ -2,7 +2,7 @@ import type { ContactCopy } from './contact'
 
 export const contactContent: ContactCopy = {
   heading: "Let's talk",
-  intro: 'Hiring, or need something built? Send me a note.',
+  intro: "Hiring, or need something built? Send me a note and I'll reply by email or WhatsApp.",
   form: {
     nameLabel: 'Your name',
     namePlaceholder: 'Wanjiru Kamau',
@@ -18,7 +18,7 @@ export const contactContent: ContactCopy = {
     messageError: 'Write a message.',
     subjects: {
       job: 'Job opportunity from {name}',
-      project: 'Project enquiry from {name}',
+      project: 'Project inquiry from {name}',
       other: 'Hello from {name}',
     },
   },

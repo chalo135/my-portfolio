@@ -4,7 +4,7 @@ import Pill from '@/components/bench/Pill'
 import { DownloadIcon } from '@/components/bench/Icons'
 import AboutPhoto from '@/components/about/AboutPhoto'
 import AboutNotebook from '@/components/about/AboutNotebook'
-import { cvHref, getAboutCopy, getFactRows } from '@/content/about'
+import { cvHref, getAboutCopy } from '@/content/about'
 import { publicFileExists } from '@/lib/public-file'
 import { pageMetadata } from '@/lib/page-meta'
 import { isLocale, localeTags } from '@/i18n/config'
@@ -23,7 +23,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     year: 'numeric',
     timeZone: 'Africa/Nairobi',
   }).format(buildDate)
-  const rows = getFactRows(locale, buildDate)
   const hasCv = publicFileExists(cvHref)
 
   return (
@@ -59,7 +58,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <AboutNotebook
             title={copy.notebookTitle}
             updated={copy.updated.replace('{date}', month)}
-            rows={rows}
+            labels={copy.labels}
+            values={copy.values}
             buildDate={buildDate}
           />
         </div>

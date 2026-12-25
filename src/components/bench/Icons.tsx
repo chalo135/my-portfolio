@@ -58,12 +58,6 @@ export const SunIcon = (p: IconProps) => (
   </Base>
 )
 
-export const ArrowUpRightIcon = (p: IconProps) => (
-  <Base {...p}>
-    <path d="M7 17 17 7M8 7h9v9" />
-  </Base>
-)
-
 export const DownloadIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />

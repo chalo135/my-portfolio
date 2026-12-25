@@ -64,7 +64,7 @@ export function getSite(locale: Locale): SiteContent {
 /** Contact details. Same in every language. An optional one that is left
  *  empty simply does not render anywhere. */
 export const contact = {
-  email: 'charlesndirangu10447@gmail.com',
+  email: 'ndirangu.c.mwangi@gmail.com',
   /** International format, digits only, for https://wa.me/{number}. */
   whatsapp: '254759260271' as string | undefined,
   github: 'https://github.com/chalo135' as string | undefined,
