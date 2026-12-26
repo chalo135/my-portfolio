@@ -12,6 +12,7 @@ import { firstPublicFile } from '@/lib/public-file'
 import { isLocale } from '@/i18n/config'
 import { whatsappUrl } from '@/content/contact'
 import { localeHref } from '@/lib/locale-href'
+import { getProjectPages, projectPath } from '@/content/projects'
 import { getWork, getWorkCopy, projectCount } from '@/content/work'
 
 export const generateMetadata = pageMetadata('work', '/work')
@@ -21,6 +22,11 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound()
 
   const copy = getWorkCopy(locale)
+  const { howBuilt } = getProjectPages(locale)
+  const pageFor = (slug: string) => {
+    const path = projectPath(slug)
+    return path ? { href: localeHref(path, locale), label: howBuilt } : undefined
+  }
   // Screenshots are checked at build time; a missing one shows the colour panel.
   const projects = getWork(locale, (slug) => firstPublicFile([`/work/${slug}.webp`, `/work/${slug}.jpg`]))
 
@@ -53,6 +59,7 @@ export default async function WorkPage({ params }: { params: Promise<{ locale: s
               builtWith={copy.builtWith}
               visitSite={copy.visitSite}
               opensNewTab={copy.opensNewTab}
+              page={pageFor(project.slug)}
             >
               {project.slug === 'salio' ? <SalioTill copy={copy.till} /> : null}
             </ProjectRow>

@@ -11,21 +11,22 @@ export const ogImageSize = { width: 1200, height: 630 }
  * Open Graph and Twitter tags for one page. A page's `openGraph` replaces the
  * layout's whole object (Next does not deep-merge it), so every page states
  * the full set here: url, site name, locale, type and the image.
- * The image path is the per-locale card, exported with no file extension.
+ * The image is the per-locale card unless the page passes its own.
  */
 export function socialMetadata(
   locale: Locale,
   path: string,
   title: string,
-  description: string
+  description: string,
+  ownImage?: { path: string; alt: string }
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
   const { site } = getSite(locale)
   const image = {
     // With the slash: `trailingSlash: true` redirects the bare path.
-    url: `/${locale}/opengraph-image/`,
+    url: `/${locale}${ownImage?.path ?? '/opengraph-image'}/`,
     ...ogImageSize,
     type: 'image/png',
-    alt: `${site.name}, ${site.role}`,
+    alt: ownImage?.alt ?? `${site.name}, ${site.role}`,
   }
   return {
     openGraph: {
@@ -47,7 +48,7 @@ export function socialMetadata(
 }
 
 /**
- * generateMetadata for one of the four pages. Titles are absolute: they are
+ * generateMetadata for one of the main pages. Titles are absolute: they are
  * written in full in the copy ("Work | Charles Ndirangu"), so the layout's
  * title template must not wrap them again.
  */

@@ -1,6 +1,6 @@
 # chalo: Charles Ndirangu's portfolio
 
-Next.js 15, React 19, Tailwind 3.4, TypeScript. Four pages (Home, Work, About, Contact) in English (`/en/`) and Kiswahili (`/sw/`), in the "Workbench" design: a steel desk with real things on it.
+Next.js 15, React 19, Tailwind 3.4, TypeScript. Four main pages (Home, Work, About, Contact) and three project pages (`/work/salio/`, `/work/pharimz/`, `/work/kahawa-smart/`) in English (`/en/`) and Kiswahili (`/sw/`), in the "Workbench" design: a steel desk with real things on it.
 
 ```
 npm install
@@ -10,11 +10,12 @@ npm start              # serve the build at http://localhost:3000
 npm run check:links    # checks every page and link (needs npm start running)
 ```
 
-- Copy lives in `src/content/` (`*.en.ts`, `*.sw.ts`). Kiswahili drafts to review: `SWAHILI_COPY_REVIEW.md`.
+- Copy lives in `src/content/` (`*.en.ts`, `*.sw.ts`). The project pages are `projects*.ts`. Kiswahili drafts to review: `SWAHILI_COPY_REVIEW.md`.
 - Shared desk pieces (Pill, Paper, Tape, StickyNote, HandNote, BenchObject, drawings): `src/components/bench/`.
 - Colours and fonts: `src/app/globals.css` and `tailwind.config.ts`.
 - Hosting: Vercel. Every push to `main` deploys. Steps: `DEPLOY.md`. Redirects for old URLs and security headers: `next.config.ts`.
-- Page titles, descriptions and share-card tags: `src/lib/page-meta.ts`. Search-engine data (JSON-LD): `src/app/[locale]/layout.tsx`.
+- Page titles, descriptions and share-card tags: `src/lib/page-meta.ts`. Search-engine data (JSON-LD): `src/lib/structured-data.ts`. Share images: `src/lib/share-card.tsx`.
+- Sitemap dates: `routes` in `src/content/site.ts` and `projectPages` in `src/content/projects.ts`. When you change a page's words or pictures, change its date there too.
 - Icons: `src/app/favicon.ico` is the site icon (16, 32 and 48 px). `src/app/apple-icon.png` (180×180) is made from it; replace both together when the icon changes.
 
 ## Files you add yourself
@@ -29,3 +30,5 @@ npm run check:links    # checks every page and link (needs npm start running)
 All of these are picked up at build time. Rebuild after adding one.
 
 To add a live link to a project, set `url` for it in `src/content/work.ts`.
+
+To say whose work a project is, set `tag` for it in `src/content/work.en.ts` and `work.sw.ts` (`client work`, `practice project`).

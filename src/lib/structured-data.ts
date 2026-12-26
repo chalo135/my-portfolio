@@ -74,3 +74,44 @@ export function profileGraph(locale: Locale, title: string) {
     },
   ]
 }
+
+/** A project page: where it sits on the site, and who made the project. */
+export function projectGraph(
+  locale: Locale,
+  project: {
+    slug: string
+    title: string
+    description: string
+    tech: string[]
+    /** Path under public/. */
+    image?: string
+    /** The Work page's name, for the breadcrumb. */
+    workHeading: string
+  }
+) {
+  const { ui } = getSite(locale)
+  const url = pageUrl(locale, `/work/${project.slug}`)
+  const crumbs = [
+    { name: ui.homeLabel, item: pageUrl(locale, '/') },
+    { name: project.workHeading, item: pageUrl(locale, '/work') },
+    { name: project.title, item: url },
+  ]
+  return [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: crumbs.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${url}#project`,
+      name: project.title,
+      description: project.description,
+      url,
+      inLanguage: localeTags[locale],
+      keywords: project.tech.join(', '),
+      ...(project.image ? { image: `${siteUrl}${project.image}` } : {}),
+      author: { '@id': personId },
+    },
+  ]
+}

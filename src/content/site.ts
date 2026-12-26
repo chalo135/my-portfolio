@@ -86,8 +86,8 @@ export const logo = 'chalo'
  * prefix and land on the same page. The project pages are in projects.ts.
  */
 export const routes = [
-  { path: '/', updated: '2026-12-25' },
-  { path: '/work', updated: '2026-12-25' },
-  { path: '/about', updated: '2026-12-25' },
-  { path: '/contact', updated: '2026-12-25' },
+  { path: '/', updated: '2026-12-26' },
+  { path: '/work', updated: '2026-12-26' },
+  { path: '/about', updated: '2026-12-26' },
+  { path: '/contact', updated: '2026-12-26' },
 ]

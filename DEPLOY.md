@@ -114,9 +114,10 @@ The list lives in `next.config.ts`.
 
 ## 7. Before you tell people about it
 
-- **Email and domain on the CV.** The CV shows `ndirangu.c.mwangi@gmail.com`
-  and `charlesmwangi.com`. The site shows `charlesndirangu10447@gmail.com`
-  and lives at `charlesndirangu.com`. Make them match.
+- **The CV.** It lists `charlesmwangi.com`, but the site lives at
+  `charlesndirangu.com`. It also lists a plumbing and bio-digester business
+  and "2+ years of experience", which the site no longer says. Replace
+  `public/cv/charles-ndirangu-cv.pdf` so the two match.
 - **Project screenshots.** Add `public/work/<slug>.webp` (1600×800) for each
   project. Without one, the print shows a colour panel.
 - **Twitter and Instagram.** Set `twitter` and `instagram` in

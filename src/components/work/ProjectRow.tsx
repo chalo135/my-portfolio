@@ -1,11 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
-import Image from 'next/image'
-import Paper from '@/components/bench/Paper'
-import Tape from '@/components/bench/Tape'
 import Pill from '@/components/bench/Pill'
 import HandNote from '@/components/bench/HandNote'
 import type { WorkProject } from '@/content/work'
 import { cn } from '@/lib/utils'
+import ProjectPrint from './ProjectPrint'
 import styles from './work.module.css'
 
 /** One project: a taped print and its text. Every second row swaps sides. */
@@ -15,6 +13,7 @@ export default function ProjectRow({
   builtWith,
   visitSite,
   opensNewTab,
+  page,
   children,
 }: {
   project: WorkProject
@@ -22,6 +21,8 @@ export default function ProjectRow({
   builtWith: string
   visitSite: string
   opensNewTab: string
+  /** The project's own page, for the projects that have one. */
+  page?: { href: string; label: string }
   /** Full width, under the print and the text. */
   children?: ReactNode
 }) {
@@ -40,27 +41,7 @@ export default function ProjectRow({
       style={{ '--tilt': project.tilt } as CSSProperties}
     >
       <div className={cn(styles.print, swapped && 'min-[860px]:order-2')}>
-        <Paper className="px-[14px] pb-[18px] pt-[14px]">
-          <Tape left="40%" rotate={-3} />
-          {project.image ? (
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={1600}
-              height={800}
-              sizes="(min-width: 1240px) 650px, (min-width: 860px) 55vw, 100vw"
-              className="block aspect-[2/1] h-auto w-full object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden
-              className="flex aspect-[2/1] w-full items-end p-6 font-sans text-[28px] font-bold leading-tight"
-              style={{ backgroundColor: project.panel.bg, color: project.panel.fg }}
-            >
-              {project.title}
-            </div>
-          )}
-        </Paper>
+        <ProjectPrint project={project} sizes="(min-width: 1240px) 650px, (min-width: 860px) 55vw, 100vw" />
       </div>
 
       <div className="flex flex-col items-start gap-3">
@@ -76,6 +57,12 @@ export default function ProjectRow({
         <p className="text-[15px] leading-[1.5]">
           <span className="text-fg-muted">{builtWith}:</span> {project.tech.join(', ')}
         </p>
+        {page ? (
+          <Pill href={page.href} className="mt-1">
+            {page.label}
+            <span className="sr-only">: {project.title}</span>
+          </Pill>
+        ) : null}
         {project.url ? (
           <Pill
             href={project.url}

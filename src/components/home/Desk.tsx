@@ -85,7 +85,7 @@ export default function Desk({
       {/* The sheet: static and square below 900px, placed and tilted above. */}
       <Paper
         tilt={0}
-        className="z-10 flex w-full max-w-[520px] flex-col gap-[18px] px-[42px] pb-[34px] pt-[40px] max-[420px]:px-6 min-[900px]:absolute min-[900px]:left-[calc(50%-280px)] min-[900px]:top-[17%] min-[900px]:w-[520px] min-[900px]:-rotate-1"
+        className="z-10 flex w-full max-w-[520px] flex-col gap-[18px] px-[42px] pb-[34px] pt-[40px] max-[420px]:px-6 min-[900px]:absolute min-[900px]:left-[calc(50%-280px)] min-[900px]:top-[13%] min-[900px]:w-[520px] min-[900px]:-rotate-1"
       >
         <Tape />
         <h1 className="text-[clamp(40px,11vw,52px)] font-bold leading-[1.05] tracking-[-0.015em] min-[900px]:text-[52px]">
