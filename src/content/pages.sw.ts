@@ -20,7 +20,7 @@ export const pagesContent: PagesContent = {
     contact: {
       title: 'Ajiri Msanidi Programu Nairobi | Charles Ndirangu',
       description:
-        'Unaajiri, au unahitaji tovuti, duka la mtandaoni au mfumo wa mauzo Kenya? Mwandikie Charles Ndirangu kwa barua pepe au WhatsApp.',
+        'Unaajiri, au unahitaji tovuti, duka la mtandaoni au mfumo wa mauzo nchini Kenya? Mwandikie Charles Ndirangu, jijini Nairobi, kwa barua pepe au WhatsApp.',
     },
   },
 

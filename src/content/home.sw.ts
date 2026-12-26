@@ -12,7 +12,7 @@ export const homeContent: HomeContent = {
   noteTug: 'ivute kidogo',
   notebookLabel: 'mawazo',
   laptopLabel: 'Tazama miradi yangu',
-  recent: { heading: 'Kazi za karibuni', all: 'Tazama miradi yote {count}' },
+  recent: { heading: 'Kazi za hivi karibuni', all: 'Tazama miradi yote {count}' },
   card: {
     name: 'CHARLES NDIRANGU',
     role: 'Msanidi programu',

@@ -28,11 +28,11 @@ export const workContent: WorkCopy = {
     stockAccount: 'Stoku',
     balanced: 'Zimelingana',
     demo: 'Mfano mdogo wenye nambari za kubuni. Unafanya kazi kama Salio.',
-    announce: 'Imeuzwa. Zimebaki {left}. Debiti na krediti zote ni shilingi {total}.',
+    announce: 'Imeuzwa. Zimebaki {left}. Debiti na krediti zote mbili ni shilingi {total}.',
   },
   hire: {
     heading: 'Unahitaji kitu kama hiki?',
-    body: 'Niambie biashara yako inafanya nini na nini kinakuchelewesha. Nitakujibu kwa WhatsApp au barua pepe.',
+    body: 'Niambie biashara yako inafanya nini na nini kinaichelewesha. Nitakujibu kwa WhatsApp au barua pepe.',
     whatsapp: 'Nitumie WhatsApp',
     contact: 'Niandikie ujumbe',
     whatsappText: 'Habari Chalo, nimeona kazi yako kwenye charlesndirangu.com. Ningependa kuzungumza kuhusu ',

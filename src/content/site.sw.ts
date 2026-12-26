@@ -9,7 +9,7 @@ export const siteContent: SiteContent = {
     ogLine: 'Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya.',
     personDescription:
       'Msanidi programu jijini Nairobi, Kenya, anayetengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo.',
-    status: 'Ninapatikana sasa kwa kazi ya kudumu na kazi huru.',
+    status: 'Ninapatikana sasa kwa kazi ya muda wote na kazi za freelance.',
   },
 
   ui: {

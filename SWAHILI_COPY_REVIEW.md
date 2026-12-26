@@ -17,8 +17,10 @@ site: keep them as they are.
   against what farmers or the agriculture office say.
 - **msanidi programu**: "software developer". It is on the ID card and in the
   Google titles, so it matters most.
-- **kazi huru**: "freelance work", in the status line.
-- **mafunzo ya kazini**: "attachment", on About.
+- **kazi za freelance** and **kazi ya muda wote**: "freelance work" and
+  "full-time roles", in the status line.
+- **mafunzo ya vitendo (attachment)**: "attachment", on About.
+- **makadirio**: "rounding", on the Salio page.
 - **ndara**: "slippers", for Jade Wears.
 - **Zana**: used as "Built with", before each project's list of tools.
 
@@ -40,7 +42,7 @@ the same in both languages on purpose and are not listed.
 | `noteTug` | give it a tug | ivute kidogo |
 | `notebookLabel` | ideas | mawazo |
 | `laptopLabel` | See my projects | Tazama miradi yangu |
-| `recent.heading` | Recent work | Kazi za karibuni |
+| `recent.heading` | Recent work | Kazi za hivi karibuni |
 | `recent.all` | See all {count} projects | Tazama miradi yote {count} |
 | `card.role` | Software developer | Msanidi programu |
 | `card.alt` | A photo card of Charles Ndirangu hanging from a strap. | Kadi yenye picha ya Charles Ndirangu ikining'inia kwenye kamba. |
@@ -55,7 +57,7 @@ the same in both languages on purpose and are not listed.
 | `site.description` | I build online shops and point-of-sale systems for small Kenyan businesses. Based in Nairobi, Kenya. | Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya. Niko Nairobi, Kenya. |
 | `site.ogLine` | I build online shops and point-of-sale systems for small Kenyan businesses. | Ninatengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo za Kenya. |
 | `site.personDescription` | Software developer in Nairobi, Kenya, who builds online shops and point-of-sale systems for small businesses. | Msanidi programu jijini Nairobi, Kenya, anayetengeneza maduka ya mtandaoni na mifumo ya mauzo kwa biashara ndogo. |
-| `site.status` | Available now for full-time roles and freelance work. | Ninapatikana sasa kwa kazi ya kudumu na kazi huru. |
+| `site.status` | Available now for full-time roles and freelance work. | Ninapatikana sasa kwa kazi ya muda wote na kazi za freelance. |
 | `ui.skipToContent` | Skip to main content | Ruka hadi maudhui |
 | `ui.primaryNavLabel` | Primary | Kuu |
 | `ui.footerNavLabel` | Footer | Chini |
@@ -106,9 +108,9 @@ the same in both languages on purpose and are not listed.
 | `till.stockAccount` | Stock | Stoku |
 | `till.balanced` | Balanced | Zimelingana |
 | `till.demo` | A small demo with made-up numbers. It works the way Salio does. | Mfano mdogo wenye nambari za kubuni. Unafanya kazi kama Salio. |
-| `till.announce` | Sold. {left} left in stock. Debits and credits are both {total} shillings. | Imeuzwa. Zimebaki {left}. Debiti na krediti zote ni shilingi {total}. |
+| `till.announce` | Sold. {left} left in stock. Debits and credits are both {total} shillings. | Imeuzwa. Zimebaki {left}. Debiti na krediti zote mbili ni shilingi {total}. |
 | `hire.heading` | Need something like this? | Unahitaji kitu kama hiki? |
-| `hire.body` | Tell me what your business does and what slows it down. I reply by WhatsApp or email. | Niambie biashara yako inafanya nini na nini kinakuchelewesha. Nitakujibu kwa WhatsApp au barua pepe. |
+| `hire.body` | Tell me what your business does and what slows it down. I reply by WhatsApp or email. | Niambie biashara yako inafanya nini na nini kinaichelewesha. Nitakujibu kwa WhatsApp au barua pepe. |
 | `hire.whatsapp` | WhatsApp me | Nitumie WhatsApp |
 | `hire.contact` | Write me a note | Niandikie ujumbe |
 | `hire.whatsappText` | Hi Chalo, I saw your work on charlesndirangu.com. I'd like to talk about  | Habari Chalo, nimeona kazi yako kwenye charlesndirangu.com. Ningependa kuzungumza kuhusu  |
@@ -144,18 +146,18 @@ the same in both languages on purpose and are not listed.
 | `pages.salio.heading` | A till that keeps its own books | Mfumo wa mauzo unaojiwekea hesabu |
 | `pages.salio.intro.0` | A shop that sells on one system and keeps its accounts on another has to copy numbers between them, and that's where mistakes get in. Salio has one set of books. | Duka linalouza kwa mfumo mmoja na kuweka hesabu kwenye mwingine hulazimika kunakili nambari kati yake, na hapo ndipo makosa huingia. Salio ina daftari moja tu la hesabu. |
 | `pages.salio.intro.1` | When a cashier rings up a sale, Salio saves the receipt, the stock change and the accounting entry together. If one part fails, none of it is saved, so the stock and the accounts can't drift apart. | Keshia anapouza kitu, Salio huhifadhi risiti, mabadiliko ya stoku na hesabu kwa pamoja. Sehemu moja ikishindwa, hakuna kinachohifadhiwa, kwa hivyo stoku na hesabu haziwezi kutofautiana. |
-| `pages.salio.hardPart.0` | Money. Salio stores every amount in whole cents, so rounding can't lose a shilling. Each accounting entry is checked before it's saved, and one that doesn't balance is refused. More than 200 automated tests guard rules like these. | Pesa. Salio huhifadhi kila kiasi kwa senti kamili, kwa hivyo hakuna shilingi inayopotea nambari zinapokadiriwa. Kila ingizo la hesabu hukaguliwa kabla ya kuhifadhiwa, na lisilolingana hukataliwa. Zaidi ya majaribio 200 ya kiotomatiki hulinda kanuni kama hizi. |
+| `pages.salio.hardPart.0` | Money. Salio stores every amount in whole cents, so rounding can't lose a shilling. Each accounting entry is checked before it's saved, and one that doesn't balance is refused. More than 200 automated tests guard rules like these. | Pesa. Salio huhifadhi kila kiasi kwa senti kamili, kwa hivyo hakuna shilingi inayopotea kwa sababu ya makadirio. Kila ingizo la hesabu hukaguliwa kabla ya kuhifadhiwa, na lisilolingana hukataliwa. Zaidi ya majaribio 200 ya kiotomatiki hulinda kanuni kama hizi. |
 | `pages.salio.hardPart.1` | It's shaped around my family's motorcycle spare-parts shop, and it has to be easy enough for my parents to use. I'm still building it. | Inafuata jinsi duka la familia yetu la vipuri vya pikipiki linavyofanya kazi, na lazima iwe rahisi vya kutosha kwa wazazi wangu kuitumia. Bado ninaitengeneza. |
 | `pages.pharimz.meta.title` | Pharimz Creatives, an Online Shop with M-Pesa \| Charles Ndirangu | Pharimz Creatives, Duka la Mtandaoni lenye M-Pesa \| Charles Ndirangu |
 | `pages.pharimz.meta.description` | How I added M-Pesa, PayPal and card payments to Pharimz Creatives, an online clothing shop, and kept each customer to their own orders. | Nilivyoweka malipo ya M-Pesa, PayPal na kadi kwenye Pharimz Creatives, duka la nguo la mtandaoni, na kuhakikisha kila mteja anaona oda zake tu. |
 | `pages.pharimz.heading` | An online shop that takes M-Pesa | Duka la mtandaoni linalopokea M-Pesa |
 | `pages.pharimz.intro.0` | Pharimz Creatives sells hoodies and football jerseys, priced in Kenyan shillings. I connected three ways to pay: M-Pesa, PayPal and cards. With M-Pesa, the customer gets a prompt on their phone and enters their PIN there. | Pharimz Creatives huuza hoodie na jezi za mpira, kwa bei za shilingi za Kenya. Niliunganisha njia tatu za kulipa: M-Pesa, PayPal na kadi. Kwa M-Pesa, mteja hupata ombi kwenye simu yake na kuweka PIN yake hapo. |
-| `pages.pharimz.hardPart.0` | Making it safe. Anyone can try sending a shop a fake "payment received" message, or changing a number in a link to open someone else's order. I added checks so neither works, and database rules so each customer can only read their own records. | Kuifanya iwe salama. Mtu yeyote anaweza kujaribu kutumia duka ujumbe bandia wa "malipo yamepokelewa", au kubadilisha nambari kwenye kiungo ili afungue oda ya mtu mwingine. Niliweka ukaguzi unaozuia yote mawili, na kanuni za hifadhidata ili kila mteja asome rekodi zake tu. |
+| `pages.pharimz.hardPart.0` | Making it safe. Anyone can try sending a shop a fake "payment received" message, or changing a number in a link to open someone else's order. I added checks so neither works, and database rules so each customer can only read their own records. | Kuifanya iwe salama. Mtu yeyote anaweza kujaribu kulitumia duka ujumbe bandia wa "malipo yamepokelewa", au kubadilisha nambari kwenye kiungo ili afungue oda ya mtu mwingine. Niliweka ukaguzi unaozuia yote mawili, na kanuni za hifadhidata ili kila mteja asome rekodi zake tu. |
 | `pages.kahawa-smart.meta.title` | Kahawa Smart, a Coffee Leaf Rust Checker \| Charles Ndirangu | Kahawa Smart, Kukagua Kutu ya Majani ya Kahawa \| Charles Ndirangu |
 | `pages.kahawa-smart.meta.description` | How I built Kahawa Smart, a university project that checks a photo of a coffee leaf for rust and answers questions about treatment. | Nilivyotengeneza Kahawa Smart, mradi wa chuo kikuu unaokagua picha ya jani la kahawa kama lina kutu na kujibu maswali kuhusu matibabu. |
 | `pages.kahawa-smart.heading` | Checking a coffee leaf with a phone camera | Kukagua jani la kahawa kwa kamera ya simu |
-| `pages.kahawa-smart.intro.0` | Coffee leaf rust is a fungus that attacks coffee plants. With Kahawa Smart, a farmer takes a photo of a leaf and sees whether it looks healthy or shows signs of rust. | Kutu ya majani ya kahawa ni ugonjwa wa kuvu unaoshambulia mimea ya kahawa. Kwa Kahawa Smart, mkulima hupiga picha ya jani na kuona kama linaonekana zima au lina dalili za kutu. |
-| `pages.kahawa-smart.intro.1` | I trained an image model on photos of healthy and rusted leaves, and built the Python service that runs it. An AI advisor then answers questions about treatment. It searches a set of documents on coffee leaf rust before it replies. | Nilifunza modeli ya picha kwa kutumia picha za majani mazima na yenye kutu, na nikatengeneza huduma ya Python inayoiendesha. Kisha mshauri wa AI hujibu maswali kuhusu matibabu. Kabla ya kujibu, hutafuta kwanza kwenye nyaraka kuhusu kutu ya majani ya kahawa. |
+| `pages.kahawa-smart.intro.0` | Coffee leaf rust is a fungus that attacks coffee plants. With Kahawa Smart, a farmer takes a photo of a leaf and sees whether it looks healthy or shows signs of rust. | Kutu ya majani ya kahawa ni ugonjwa wa kuvu unaoshambulia mimea ya kahawa. Kwa Kahawa Smart, mkulima hupiga picha ya jani na kuona kama linaonekana lenye afya au lina dalili za kutu. |
+| `pages.kahawa-smart.intro.1` | I trained an image model on photos of healthy and rusted leaves, and built the Python service that runs it. An AI advisor then answers questions about treatment. It searches a set of documents on coffee leaf rust before it replies. | Nilifunza modeli ya picha kwa kutumia picha za majani yenye afya na yenye kutu, na nikatengeneza huduma ya Python inayoiendesha. Kisha mshauri wa AI hujibu maswali kuhusu matibabu. Kabla ya kujibu, hutafuta kwanza kwenye nyaraka kuhusu kutu ya majani ya kahawa. |
 | `pages.kahawa-smart.hardPart.0` | Farms don't always have signal. When the phone is offline, the advisor shows general advice saved on the device and says that's what it is. | Mashamba hayana mtandao kila wakati. Simu isipokuwa na mtandao, mshauri huonyesha ushauri wa jumla uliohifadhiwa kwenye simu, na husema wazi kwamba ni ushauri wa jumla. |
 | `pages.kahawa-smart.hardPart.1` | This was my university project. A photo check is a first look. It doesn't replace an agricultural officer. | Huu ulikuwa mradi wangu wa chuo kikuu. Ukaguzi wa picha ni hatua ya kwanza tu. Hauchukui nafasi ya afisa wa kilimo. |
 
@@ -168,13 +170,13 @@ the same in both languages on purpose and are not listed.
 | `heading` | About | Kuhusu |
 | `statement` | I'm Charles Ndirangu. Most people call me | Mimi ni Charles Ndirangu. Watu wengi huniita |
 | `paragraphs.0` | I've been building software for small Kenyan businesses since April 2025. Most of it is online shops and point of sale, where the money, the stock and the customer records all have to agree. | Nimekuwa nikitengeneza programu kwa biashara ndogo za Kenya tangu Aprili 2025. Nyingi ni maduka ya mtandaoni na mifumo ya mauzo, ambapo pesa, stoku na rekodi za wateja lazima zilingane. |
-| `paragraphs.1` | For Pharimz Creatives, a clothing shop, I added M-Pesa, PayPal and card payments, and made sure customers can only open their own orders. In Salio, my own point of sale, each sale updates the stock and the accounts together. If an entry doesn't balance, it's refused. | Kwa Pharimz Creatives, duka la nguo, niliweka malipo ya M-Pesa, PayPal na kadi, na nikahakikisha kila mteja anaweza kufungua oda zake tu. Katika Salio, mfumo wangu mwenyewe wa mauzo, kila uuzaji unasasisha stoku na hesabu kwa pamoja. Hesabu isipolingana, inakataliwa. |
+| `paragraphs.1` | For Pharimz Creatives, a clothing shop, I added M-Pesa, PayPal and card payments, and made sure customers can only open their own orders. In Salio, my own point of sale, each sale updates the stock and the accounts together. If an entry doesn't balance, it's refused. | Kwa Pharimz Creatives, duka la nguo, niliweka malipo ya M-Pesa, PayPal na kadi, na nikahakikisha kila mteja anaweza kufungua oda zake tu. Katika Salio, mfumo wangu mwenyewe wa mauzo, kila uuzaji unasasisha stoku na hesabu kwa pamoja. Ingizo la hesabu lisipolingana, linakataliwa. |
 | `paragraphs.2` | I also know the other side of the counter. I serve customers at my family's motorcycle spare-parts shop, and Salio is shaped around how that shop works. | Ninajua pia upande wa pili wa kaunta. Ninahudumia wateja katika duka la familia yetu la vipuri vya pikipiki, na Salio inafuata jinsi duka hilo linavyofanya kazi. |
-| `paragraphs.3` | I have a BSc in Computer Technology from Multimedia University of Kenya (2026), a customer service certificate from Griffin Global Bootcamp, and ALX's Data and AI Literacy certificate. In 2024 I did a network attachment at Fiberlink. | Nina shahada ya BSc ya Teknolojia ya Kompyuta kutoka Chuo Kikuu cha Multimedia cha Kenya (2026), cheti cha huduma kwa wateja kutoka Griffin Global Bootcamp, na cheti cha Data and AI Literacy kutoka ALX. Mwaka 2024 nilifanya mafunzo ya kazini ya mitandao katika Fiberlink. |
-| `photoAlt` | Charles Ndirangu in a black shirt, arms folded, against a gray wall | Charles Ndirangu akiwa na shati jeusi, amekunja mikono, mbele ya ukuta wa kijivu |
+| `paragraphs.3` | I have a BSc in Computer Technology from Multimedia University of Kenya (2026), a customer service certificate from Griffin Global Bootcamp, and ALX's Data and AI Literacy certificate. In 2024 I did a network attachment at Fiberlink. | Nina Shahada ya Sayansi (BSc) katika Teknolojia ya Kompyuta kutoka Chuo Kikuu cha Multimedia cha Kenya (2026), cheti cha huduma kwa wateja kutoka Griffin Global Bootcamp, na cheti cha Data and AI Literacy kutoka ALX. Mwaka 2024 nilifanya mafunzo ya vitendo (attachment) ya mitandao ya kompyuta katika Fiberlink. |
+| `photoAlt` | Charles Ndirangu in a black shirt, arms folded, against a gray wall | Charles Ndirangu akiwa amevaa shati jeusi, amekunja mikono, mbele ya ukuta wa kijivu |
 | `photoCaption` | me, somewhere in Nairobi | mimi, mahali fulani Nairobi |
 | `cvButton` | Download my CV | Pakua CV yangu |
-| `notebookTitle` | My data | Chalo kwa takwimu |
+| `notebookTitle` | My data | Data yangu |
 | `updated` | Updated {date} | Imesasishwa {date} |
 | `labels.livesIn` | Lives in | Makazi |
 | `labels.buildingSince` | Building since | Nilianza |
@@ -231,7 +233,7 @@ the same in both languages on purpose and are not listed.
 | `meta.about.title` | About Charles Ndirangu (Chalo), Software Developer | Kuhusu Charles Ndirangu (Chalo), Msanidi Programu |
 | `meta.about.description` | Charles Ndirangu Mwangi builds software for small Kenyan businesses. BSc Computer Technology, Multimedia University of Kenya. Download my CV. | Charles Ndirangu Mwangi hutengeneza programu kwa biashara ndogo za Kenya. BSc ya Teknolojia ya Kompyuta, Chuo Kikuu cha Multimedia cha Kenya. Pakua CV yangu. |
 | `meta.contact.title` | Hire a Software Developer in Nairobi \| Charles Ndirangu | Ajiri Msanidi Programu Nairobi \| Charles Ndirangu |
-| `meta.contact.description` | Hiring, or need a website, online shop or point of sale in Kenya? Email or WhatsApp Charles Ndirangu in Nairobi. | Unaajiri, au unahitaji tovuti, duka la mtandaoni au mfumo wa mauzo Kenya? Mwandikie Charles Ndirangu kwa barua pepe au WhatsApp. |
+| `meta.contact.description` | Hiring, or need a website, online shop or point of sale in Kenya? Email or WhatsApp Charles Ndirangu in Nairobi. | Unaajiri, au unahitaji tovuti, duka la mtandaoni au mfumo wa mauzo nchini Kenya? Mwandikie Charles Ndirangu, jijini Nairobi, kwa barua pepe au WhatsApp. |
 | `notFound.title` | Nothing here | Hakuna kitu hapa |
 | `notFound.body` | This page doesn't exist. | Ukurasa huu haupo. |
 | `notFound.back` | Back home | Rudi nyumbani |
