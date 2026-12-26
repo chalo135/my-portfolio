@@ -13,7 +13,10 @@ export default function PageShell({
   return (
     <>
       <Navigation locale={locale} />
-      <main id="main-content">{children}</main>
+      {/* Tilted prints may reach a pixel past a narrow screen. */}
+      <main id="main-content" className="overflow-x-clip">
+        {children}
+      </main>
       <Footer locale={locale} />
     </>
   )
