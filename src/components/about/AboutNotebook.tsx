@@ -54,12 +54,7 @@ export default function AboutNotebook({
         ))}
       </dl>
 
-      <p
-        tabIndex={0}
-        className="relative ml-[44px] mt-3.5 overflow-x-auto whitespace-nowrap font-mono text-[12px] text-fg-muted sm:ml-[64px]"
-      >
-        {daxLine}
-      </p>
+      <p className="relative ml-[44px] mt-3.5 font-mono text-[12px] text-fg-muted sm:ml-[64px]">{daxLine}</p>
     </Paper>
   )
 }

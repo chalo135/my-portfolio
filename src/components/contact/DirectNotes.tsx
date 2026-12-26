@@ -41,7 +41,15 @@ export default function DirectNotes({ copy }: { copy: ContactCopy["direct"] }) {
                 href={link.href}
                 className="flex min-h-[44px] items-center text-[18px] font-medium underline decoration-paper-ink/40 underline-offset-4 [overflow-wrap:anywhere] hover:decoration-paper-ink"
               >
-                {link.text}
+                {link.kind === "email" ? (
+                  // If it has to wrap, it wraps before the @, not mid-word.
+                  <span>
+                    {link.text.split("@")[0]}
+                    <wbr />@{link.text.split("@")[1]}
+                  </span>
+                ) : (
+                  link.text
+                )}
               </a>
               {link.kind === "email" && (
                 <CopyEmailButton

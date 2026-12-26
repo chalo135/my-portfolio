@@ -75,10 +75,10 @@ export default function SalioTill({ copy }: { copy: TillCopy }) {
         </HandNote>
       </div>
 
-      <div className="mt-8 grid grid-cols-[minmax(0,1fr)_118px] items-start gap-x-5 gap-y-3 min-[700px]:gap-6 min-[700px]:grid-cols-[230px_170px_minmax(0,1fr)]">
+      <div className="mt-8 grid max-w-[520px] grid-cols-[minmax(0,1fr)_118px] items-start gap-x-5 gap-y-3 min-[760px]:max-w-none min-[760px]:grid-cols-[222px_156px_minmax(0,1fr)] min-[760px]:gap-4 min-[860px]:grid-cols-[230px_170px_minmax(0,1fr)] min-[860px]:gap-6">
         {/* The receipt, out of a slot. */}
         <div>
-          <div aria-hidden className="relative z-10 mx-[-4px] h-[12px] min-[700px]:mx-[-8px] rounded-full bg-[#2B333D]" />
+          <div aria-hidden className="relative z-10 mx-[-4px] h-[12px] min-[760px]:mx-[-8px] rounded-full bg-[#2B333D]" />
           <div className="min-h-[196px] overflow-hidden px-1 pb-4">
             {sold > 0 ? (
               <div key={sold} className={`surface-light bg-paper px-5 pb-7 pt-5 text-[14px] text-paper-ink ${styles.receipt}`}>
@@ -99,7 +99,7 @@ export default function SalioTill({ copy }: { copy: TillCopy }) {
           </div>
         </div>
 
-        <Paper tilt={-1.5} className="px-4 py-4 min-[700px]:px-5 min-[700px]:py-5">
+        <Paper tilt={-1.5} className="px-4 py-4 min-[760px]:px-5 min-[760px]:py-5">
           <p className="text-[14px] text-fg-muted">{copy.item}</p>
           <p className="mt-2 text-[44px] font-bold leading-none">
             <Rolling value={stock} />
@@ -107,7 +107,7 @@ export default function SalioTill({ copy }: { copy: TillCopy }) {
           <p className="mt-1 text-[14px]">{copy.left}</p>
         </Paper>
 
-        <Paper tilt={0.8} className="col-span-2 px-5 py-5 min-[700px]:col-span-1">
+        <Paper tilt={0.8} className="col-span-2 px-5 py-5 min-[760px]:col-span-1">
           <table className="w-full text-[14px]">
             <caption className="mb-2 text-left text-[14px] text-fg-muted">{copy.books}</caption>
             <thead>

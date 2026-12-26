@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PageShell from '@/components/layout/PageShell'
@@ -87,7 +88,16 @@ export default async function ProjectPage({ params }: Params) {
             </p>
           ))}
           <p className="mt-2 text-[17px] leading-[1.5]">
-            <span className="text-fg-muted">{pages.builtWith}:</span> {tech.join(', ')}
+            <span className="text-fg-muted">{pages.builtWith}:</span>
+            {tech.map((tool, i) => (
+              <Fragment key={tool}>
+                {' '}
+                <span className="whitespace-nowrap">
+                  {tool}
+                  {i < tech.length - 1 ? ',' : ''}
+                </span>
+              </Fragment>
+            ))}
           </p>
           <Pill href={localeHref('/work', locale)} className="mt-2 min-h-[50px] self-start">
             {pages.back.replace('{count}', String(projectCount))}
